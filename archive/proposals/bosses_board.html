@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIMBA — Proposta: um chefe por onda (Sala)</title>
+<style>
+body{margin:0;background:#141218;color:#FAF6EE;font:14px/1.5 system-ui,sans-serif;padding:22px;max-width:1240px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 6px;color:#F2B84B}p.s{color:#9a93a8;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:#1d1a24;border:1px solid rgba(255,255,255,.1);border-radius:12px;overflow:hidden}
+.card canvas{width:100%;height:auto;display:block;background:#2a2230}
+.b{padding:10px 12px 12px}.b h3{margin:0;font-size:15px}.b .w{font-size:11px;font-weight:800;color:#2a1b05;background:#F2B84B;border-radius:99px;padding:1px 8px;margin-right:6px}
+.b .big{background:#e5683b;color:#fff}.b .old{background:#3b3440;color:#c9c2d6}
+.b p{margin:5px 0 0;font-size:12.5px;color:#d6d0e2}.b b{color:#F2B84B}
+.chips span{display:inline-block;background:#26212e;border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:3px 11px;margin:3px 4px 3px 0;font-size:12.5px}
+.tl{display:flex;gap:4px;margin:8px 0}.tl div{flex:1;text-align:center;padding:8px 2px;border-radius:8px;background:#26212e;font-size:11px}.tl .m{background:#7a3a22}.tl small{display:block;color:#9a93a8}
+.note{background:#26212e;border-left:3px solid #F2B84B;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:13px}
+</style></head><body>
+<h1>Um chefe para cada onda da Sala</h1>
+<p class="s">Hoje só as ondas 3, 6 e 9 têm chefe. Proposta: as 9 ondas da Sala terminam em um chefe próprio, todos com cara de objeto/pessoa da casa. O Carteiro sai da Sala (fica guardado para outra arena).</p>
+
+<h2>Linha do tempo</h2>
+<div class="tl" id="tl"></div>
+<div class="note"><b>Como funciona:</b> ondas 1, 2, 4, 5, 7, 8 = <b>chefes menores</b> (vida baixa, 1 ataque marcante, entram no fim da onda). Ondas 3, 6, 9 = <b>chefes grandes</b> (como hoje: 2 fases, barra de vida grande).<br><b>Golpe de leitura (todos):</b> cada chefe tem 1 ataque forte com aviso claro (marca no chão + som). Se você desvia, o chefe fica <b>atordoado 1,5 s</b> e leva dano extra. Isso dá o "momento de abertura" que pediram nas avaliações.</div>
+
+<h2>Os 9 chefes</h2>
+<div class="grid" id="g"></div>
+
+<h2>Saem / mudam</h2>
+<div class="note"><b>Barão Carteiro</b> deixa a Sala (onda 6 vira a Rainha Roomba). <b>Carteiros comuns</b> saem da lista de inimigos da Sala e entram numa arena futura (rua/jardim). O inimigo que ocupa o lugar deles na onda 2 é a <b>Meia Suja</b> (atira bolinha de pelo, mesma função). A conquista "Sem Boletos Hoje" muda para "Rainha destronada".</div>
+
+<h2>Banco de ideias (para as próximas arenas ou para trocar)</h2>
+<div class="chips"><span>🌿 Samambaia Gigante (joga folhas, cresce raízes)</span><span>🪟 Cortina Fantasma (envolve e teleporta)</span><span>📺 Controle Remoto (muda o "canal": inverte controles 2 s)</span><span>💡 Lustre Cadente (cai em círculos)</span><span>🧦 Montanha de Meias</span><span>🛋️ Sofá-Cama (abre e fecha como boca)</span><span>🕷️ Aranha do Canto</span><span>🪰 Mosca Gigante</span><span>🐕 Cachorro Vizinho (latido em onda)</span><span>📬 Carteiro (arena Rua)</span><span>🍕 Entregador (arena Rua)</span></div>
+<p class="s" style="margin-top:14px">Se aprovado: integro com chave de desligar, testo e entrego a v15 com os 9 chefes desenhados no estilo do Simba novo.</p>
+
+<script>
+const B=[
+{n:'Bolotão do Pó',w:1,big:0,d:'Bola de poeira gigante que rola.',a:'Rola em linha reta pelo campo e quebra em 6 poeirinhas ao ser derrotado.',g:'Marca uma linha no chão, rola e bate na parede: <b>atordoado</b>.',hp:'600',draw:(c)=>{fuzz(c,100,95,50);eyes(c,100,90,12)}},
+{n:'Dona Cleide, a Faxineira',w:2,big:0,d:'Varre tudo e espalha sujeira. <b>Spawna poeiras.</b>',a:'Varre em arco largo (vassoura) e a cada varrida solta poeirinhas.',g:'Levanta a vassoura (marca em leque) e dá a varrida forte: se errar, <b>fica tonta</b>.',hp:'900',draw:(c)=>{broom(c)}},
+{n:'Ciclone MK-IV',w:3,big:1,d:'Já existe (aspirador).',a:'Mantém o que há hoje: sucção em cone + investida.',g:'Já tem o aviso de cone; ganha a janela de atordoamento no fim da investida.',hp:'1750',draw:(c)=>{vac(c)}},
+{n:'Chinelada (Mãe Havaiana)',w:4,big:0,d:'Chinelo gigante furioso. <b>Spawna chinelos.</b>',a:'Chuva de chinelos voadores em leque e invoca 3 chinelos inimigos.',g:'Pula no ar (sombra cresce no chão) e cai batendo: <b>atordoada</b> se errar.',hp:'1200',draw:(c)=>{slip(c)}},
+{n:'Furacão (Ventilador de Pé)',w:5,big:0,d:'Sopra e empurra o Simba. <b>Spawna secadores.</b>',a:'Rajadas que empurram o Simba; gira rápido e atira ventos.',g:'Liga o turbo (hélice acende), puxa o Simba para perto e solta rajada: <b>quebra a hélice</b> se for desviado.',hp:'1500',draw:(c)=>{fan(c)}},
+{n:'Rainha Roomba',w:6,big:1,d:'Aspirador-robô coroado, no lugar do Barão.',a:'Solta mini-Roombas em órbita e faz investida em zigue-zague.',g:'Fica parada carregando (luz vermelha) e dispara em linha reta: <b>entra em curto</b> se errar.',hp:'3300',draw:(c)=>{roomba(c)}},
+{n:'Gato Persa Imperial',w:7,big:0,d:'Rei do sofá, rival do Simba.',a:'Pulos curtos com arranhão em cone; some e reaparece atrás do Simba.',g:'Mia, arrepia o pelo e dá o bote longo: <b>cai de lado</b> se errar.',hp:'2000',draw:(c)=>{cat(c)}},
+{n:'Tevê de Tubo',w:8,big:0,d:'Televisão antiga que faz chiado.',a:'Lança ondas de estática em anéis; "troca de canal" e muda de posição.',g:'Tela fica branca (carregando) e solta o raio: <b>desliga</b> por 1,5 s se errar.',hp:'2400',draw:(c)=>{tv(c)}},
+{n:'Dr. Termômetro Dourado',w:9,big:1,d:'Chefe final (mantido).',a:'Mantém o que há hoje, com os novos ataques de abertura.',g:'Ganha janela de atordoamento depois da seringa/estocada.',hp:'5600',draw:(c)=>{doc(c)}}
+];
+const tl=document.getElementById('tl');B.forEach(b=>{const d=document.createElement('div');d.className=b.big?'m':'';d.innerHTML='<b>'+b.w+'</b><small>'+b.n.split(' ')[0]+'</small>';tl.appendChild(d)});
+const g=document.getElementById('g');
+B.forEach(b=>{const e=document.createElement('div');e.className='card';e.innerHTML='<canvas width="270" height="190"></canvas><div class="b"><h3><span class="w '+(b.big?'big':'')+'">Onda '+b.w+'</span>'+b.n+'</h3><p>'+b.d+'</p><p><b>Ataques:</b> '+b.a+'</p><p><b>Golpe de leitura:</b> '+b.g+'</p><p><b>Vida:</b> '+b.hp+(b.big?' (chefe grande)':' (chefe menor)')+'</p></div>';g.appendChild(e);const c=e.querySelector('canvas').getContext('2d');c.save();c.scale(270/200,190/140);b.draw(c);c.restore()});
+function circ(c,x,y,r,f,s){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=f;c.fill();if(s){c.strokeStyle=s;c.lineWidth=2;c.stroke()}}
+function eyes(c,x,y,d){for(const s of[-1,1]){circ(c,x+s*d,y,7,'#fff');circ(c,x+s*d,y+1,3.5,'#222')}c.strokeStyle='#222';c.lineWidth=2.5;c.beginPath();c.moveTo(x-d-7,y-9);c.lineTo(x-d+5,y-5);c.moveTo(x+d+7,y-9);c.lineTo(x+d-5,y-5);c.stroke()}
+function floor(c){c.fillStyle='#3b2c25';c.fillRect(0,105,200,40);c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(100,112,60,8,0,0,7);c.fill()}
+function fuzz(c,x,y,r){floor(c);for(let i=0;i<40;i++){const a=i*2.4,d=r*0.55*((i%5)/5+.35);circ(c,x+Math.cos(a)*d,y+Math.sin(a)*d*.9,r*.34,['#9a948c','#b3ada3','#8a847c'][i%3])}circ(c,x,y,r*.7,'#a8a298')}
+function broom(c){floor(c);circ(c,100,80,30,'#5aa0d8');circ(c,100,50,18,'#f2cfa6');c.fillStyle='#d0405a';c.beginPath();c.arc(100,46,19,3.2,6.2);c.fill();eyes(c,100,52,6);c.fillStyle='#fff';c.fillRect(82,75,36,22);c.strokeStyle='#8a5a2b';c.lineWidth=4;c.beginPath();c.moveTo(150,20);c.lineTo(125,115);c.stroke();c.fillStyle='#d8b15a';c.beginPath();c.moveTo(112,112);c.lineTo(145,112);c.lineTo(150,128);c.lineTo(108,128);c.fill();for(let i=0;i<5;i++)circ(c,30+i*12,118+(i%2)*4,4,'#a8a298')}
+function vac(c){floor(c);circ(c,100,85,34,'#d8584a');c.fillStyle='#eee';c.beginPath();c.moveTo(130,70);c.lineTo(185,50);c.lineTo(185,100);c.lineTo(130,100);c.fill();eyes(c,92,80,9)}
+function slip(c){floor(c);c.fillStyle='#3fb5a8';c.beginPath();c.ellipse(100,80,34,50,0,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(80,60);c.lineTo(100,92);c.lineTo(120,60);c.lineTo(114,55);c.lineTo(100,78);c.lineTo(86,55);c.fill();eyes(c,100,100,10);for(const[x,y]of[[30,40],[165,55],[40,95]]){c.save();c.translate(x,y);c.rotate(x/40);c.fillStyle='#3fb5a8';c.beginPath();c.ellipse(0,0,8,14,0,0,7);c.fill();c.restore()}}
+function fan(c){floor(c);c.fillStyle='#777';c.fillRect(96,95,8,25);c.fillRect(75,118,50,6);circ(c,100,60,42,'#cfd8dc','#90a4ae');for(let i=0;i<4;i++){c.save();c.translate(100,60);c.rotate(i*1.57+.4);c.fillStyle='#4aa3d8';c.beginPath();c.ellipse(0,-20,10,22,0,0,7);c.fill();c.restore()}circ(c,100,60,9,'#444');c.strokeStyle='#bfe3f5';c.lineWidth=2;for(let i=0;i<3;i++){c.beginPath();c.moveTo(150,40+i*18);c.lineTo(195,40+i*18);c.stroke()}}
+function roomba(c){floor(c);circ(c,100,85,46,'#44434d','#222');circ(c,100,85,34,'#55535f');circ(c,100,85,8,'#e55','#fff');c.fillStyle='#f2b84b';c.beginPath();c.moveTo(72,48);c.lineTo(80,30);c.lineTo(90,42);c.lineTo(100,26);c.lineTo(110,42);c.lineTo(120,30);c.lineTo(128,48);c.fill();for(const a of[0,2.1,4.2])circ(c,100+Math.cos(a)*78,85+Math.sin(a)*40,10,'#44434d','#222')}
+function cat(c){floor(c);circ(c,100,85,38,'#cfc9d8');c.fillStyle='#cfc9d8';for(const s of[-1,1]){c.beginPath();c.moveTo(100+s*18,55);c.lineTo(100+s*36,28);c.lineTo(100+s*38,62);c.fill()}eyes(c,100,82,12);circ(c,100,96,4,'#e88');c.fillStyle='#f2b84b';c.beginPath();c.moveTo(78,50);c.lineTo(84,34);c.lineTo(92,46);c.lineTo(100,30);c.lineTo(108,46);c.lineTo(116,34);c.lineTo(122,50);c.fill()}
+function tv(c){floor(c);c.fillStyle='#6a4a30';c.fillRect(45,35,110,80);c.fillStyle='#222';c.fillRect(55,45,75,60);for(let i=0;i<120;i++){c.fillStyle=i%2?'#ddd':'#555';c.fillRect(57+(i*37)%70,47+(i*17)%55,3,2)}circ(c,143,60,5,'#c9a');circ(c,143,78,5,'#c9a');c.strokeStyle='#ccc';c.lineWidth=2;c.beginPath();c.moveTo(80,35);c.lineTo(65,12);c.moveTo(120,35);c.lineTo(138,12);c.stroke()}
+function doc(c){floor(c);circ(c,100,85,34,'#f4e3a8');c.fillStyle='#fff';c.fillRect(75,95,50,30);eyes(c,100,80,10);c.fillStyle='#d33';c.fillRect(95,40,10,25);circ(c,100,38,8,'#d33')}
+</script></body></html>

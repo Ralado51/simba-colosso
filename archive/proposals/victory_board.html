@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIMBA — Proposta: cena de vitória</title>
+<style>body{margin:0;background:#141218;color:#FAF6EE;font:14px/1.5 system-ui,sans-serif;padding:22px;max-width:1100px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:24px 0 6px;color:#F2B84B}p.s{color:#9a93a8;margin:0 0 10px}
+canvas{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#000;display:block}.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}button{font:inherit;font-weight:700;font-size:13px;border:0;border-radius:99px;padding:7px 14px;cursor:pointer;background:#3b3440;color:#d6cfe3}button.on{background:#F2B84B;color:#2a1b05}button.go{background:#e5683b;color:#fff;padding:9px 20px}
+.note{background:#26212e;border-left:3px solid #F2B84B;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:13px}.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.tl div{background:#1d1a24;border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 11px;font-size:13px}.tl b{color:#F2B84B}ul{margin:4px 0 0 18px;padding:0}li{margin:3px 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style></head><body>
+<h1>Cena de vitória (depois do chefe final)</h1>
+<p class="s">Hoje: o chefe final morre e vai direto para a tela de vitória. Proposta: uma cena curta e pulável. Escolha uma das 3 ideias e aperte <b>Ver cena</b>. O Simba e a sala aqui são só esboço; no jogo entram o Simba novo e a sala de verdade.</p>
+<div class="row" id="pick"></div>
+<canvas id="cv" width="960" height="540"></canvas>
+<div class="row"><button class="go" id="go">▶ Ver cena</button><span id="cap" class="s" style="align-self:center;margin:0"></span></div>
+<h2>O que acontece em cada ideia</h2>
+<div class="tl" id="tl"></div>
+<div class="note"><b>Minha sugestão: A + um pedaço da B.</b> O Simba vai dormir na casinha, e antes disso cai um confete e um osso dourado. O fim fica fofo e dá sensação de "missão cumprida".<br><br><b>Em todas:</b><ul><li>Dura de 7 a 9 s. Qualquer toque ou tecla pula, depois de 0,6 s.</li><li>O jogo para, as barras de cinema entram e a música vira uma versão calma.</li><li>Acaba na tela de vitória que já existe, com o resumo da run.</li><li>Dá para desligar em Opções (como a entrada dos chefes).</li></ul></div>
+<script>
+const cv=document.getElementById('cv'),c=cv.getContext('2d');
+const OPT={
+A:{n:'A · Dormir na casinha',T:9,cap:'O Simba boceja, vai trotando até a casinha e dorme. Lua, estrelas e Zzz.',tl:[['1. Cai o chefe (0 s)','Câmera dá zoom lento no chefe caindo, silêncio e a chuva de petiscos'],['2. Comemora (2 s)','Simba dá um pulinho e late, a luz da sala esquenta'],['3. Vai dormir (4 s)','Boceja, trota até a casinha, a sala escurece e a lua aparece'],['4. Zzz (7 s)','Deita, fecha o olho, o rabinho balança e sobe "Zzz". Título "VITÓRIA"']]},
+B:{n:'B · Rei do sofá',T:8,cap:'Simba sobe no sofá, osso dourado desce do teto, confete e pose de herói.',tl:[['1. Silêncio (0 s)','O chefe cai, a sala fica quieta e um feixe de luz desce no sofá'],['2. Sobe (2 s)','Simba pula no sofá em câmera lenta'],['3. Troféu (4 s)','Osso dourado desce do teto, confete e fogos'],['4. Pose (6 s)','Simba fica de pé no sofá com o osso, latido e o título "VITÓRIA"']]},
+C:{n:'C · Pôr do sol',T:8,cap:'A porta se abre, Simba caminha para fora e o pôr do sol toma a tela.',tl:[['1. Calmaria (0 s)','O chefe cai, a poeira assenta, a música muda'],['2. A porta (2 s)','A porta da sala abre e entra uma luz laranja'],['3. Caminhada (3 s)','Simba trota de costas para a câmera até a porta'],['4. Pôr do sol (6 s)','Silhueta no sol e fade. "VITÓRIA"']]}
+};
+let cur='A',t0=0,run=false,stars=[],conf=[];for(let i=0;i<60;i++)stars.push([Math.random()*960,Math.random()*300,Math.random()*6]);
+const pk=document.getElementById('pick');
+for(const k in OPT){const b=document.createElement('button');b.textContent=OPT[k].n;b.onclick=()=>sel(k);b.dataset.k=k;pk.appendChild(b)}
+function sel(k){cur=k;[...pk.children].forEach(b=>b.classList.toggle('on',b.dataset.k===k));cap.textContent=OPT[k].cap;tl.innerHTML=OPT[k].tl.map(x=>`<div><b>${x[0]}</b><br>${x[1]}</div>`).join('');start()}
+const cap=document.getElementById('cap'),tl=document.getElementById('tl');
+function start(){t0=performance.now();run=true;conf=[];for(let i=0;i<90;i++)conf.push([Math.random()*960,-Math.random()*400,60+Math.random()*120,Math.random()*6,['#F2B84B','#e5683b','#6fd1a4','#7fb2ff','#fff'][i%5]])}
+go.onclick=start;
+const ez=x=>x<0?0:x>1?1:x,sm=x=>{x=ez(x);return x*x*(3-2*x)};
+function simba(x,y,o){o=o||{};const s=o.s||1,f=o.f||1;c.save();c.translate(x,y);c.scale(f*s,s);const b=o.bob||0;
+c.fillStyle='rgba(0,0,0,.35)';c.beginPath();c.ellipse(0,32,34,8,0,0,7);c.fill();
+c.save();c.translate(-26,0);c.rotate(Math.sin((o.tail||0))*.5-.4);c.fillStyle='#f4eee3';c.beginPath();c.ellipse(-10,0,16,5,0,0,7);c.fill();c.restore();
+c.fillStyle='#f6f0e6';c.beginPath();c.ellipse(0,10+b,28,22,0,0,7);c.fill();
+for(const lx of [-14,12]){c.fillRect(lx,24+b,8,10-(o.lie?5:0))}
+c.beginPath();c.ellipse(24,-8+b+(o.lie?14:0),20,18,0,0,7);c.fill();
+c.fillStyle='#e7b9a5';c.beginPath();c.moveTo(14,-20+b);c.lineTo(8,-46+b);c.lineTo(26,-26+b);c.fill();c.beginPath();c.moveTo(30,-24+b);c.lineTo(42,-46+b);c.lineTo(42,-18+b);c.fill();
+c.fillStyle='#1b1418';const ey=-10+b+(o.lie?14:0);
+if(o.sleep||o.yawn){c.fillRect(24,ey,8,2.5);c.fillRect(37,ey+1,6,2.5)}else{c.beginPath();c.arc(29,ey,3,0,7);c.arc(40,ey+1,3,0,7);c.fill()}
+c.beginPath();c.arc(46,ey+8,3.5,0,7);c.fill();
+if(o.yawn){c.fillStyle='#8a2f3a';c.beginPath();c.ellipse(38,ey+13,6,5,0,0,7);c.fill()}
+c.restore()}
+function house(x,y,glow){c.save();c.translate(x,y);c.fillStyle='#7a4b2d';c.fillRect(-70,-40,140,80);c.fillStyle='#a4472f';c.beginPath();c.moveTo(-86,-40);c.lineTo(0,-96);c.lineTo(86,-40);c.fill();c.fillStyle=glow?'#2b1c14':'#1a1210';c.beginPath();c.arc(0,40,38,Math.PI,0);c.fill();c.fillStyle='#f2c980';c.fillRect(-26,-22,52,10);c.restore()}
+function room(dark){c.fillStyle=dark?'#0d0b1a':'#4a3a52';c.fillRect(0,0,960,540);c.fillStyle=dark?'#1a1424':'#7b6a62';c.fillRect(0,400,960,140);c.fillStyle=dark?'#14101d':'#5a4a58';for(let i=0;i<8;i++)c.fillRect(i*130+20,60,90,120)}
+function text(s,y,sz,col,a){c.save();c.globalAlpha=a;c.fillStyle=col||'#F2B84B';c.font='900 '+sz+'px system-ui';c.textAlign='center';c.strokeStyle='#2a1b05';c.lineWidth=6;c.strokeText(s,480,y);c.fillText(s,480,y);c.restore()}
+function bars(a){c.fillStyle='#000';c.fillRect(0,0,960,60*a);c.fillRect(0,540-60*a,960,60*a)}
+function boss(t){const a=1-sm(t/1.6);if(a>0){c.save();c.globalAlpha=a;c.translate(480,330+sm(t/.8)*40);c.rotate(sm(t/1.4)*.9);c.fillStyle='#2a2330';c.beginPath();c.arc(0,0,60,0,7);c.fill();c.strokeStyle='#2a2330';c.lineWidth=8;for(let i=0;i<8;i++){const an=i*.785;c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(an)*100,Math.sin(an)*60);c.stroke()}c.fillStyle='#e5683b';c.beginPath();c.arc(-18,-8,8,0,7);c.arc(18,-8,8,0,7);c.fill();c.restore()}
+for(let i=0;i<14;i++){const p=sm((t-.3)/1.5),px=300+i*27,py=100+p*290+Math.sin(i*3)*30;if(t>.3&&t<4.5){c.fillStyle='#d9a066';c.beginPath();c.arc(px,py,7,0,7);c.fill()}}}
+function confetti(t){for(const p of conf){const y=p[1]+t*p[2];if(y<560){c.fillStyle=p[4];c.fillRect(p[0]+Math.sin(t*3+p[3])*25,y,6,10)}}}
+function frame(now){const O=OPT[cur],t=run?(now-t0)/1000:O.T-.01;c.clearRect(0,0,960,540);
+if(cur==='A'){const dark=sm((t-3.5)/2);room(false);c.fillStyle='rgba(8,6,30,'+dark*.78+')';
+if(t<2.2){c.save();const z=1+t*.05;c.translate(480,270);c.scale(z,z);c.translate(-480,-270);room(false);boss(t);c.restore()}else room(false);
+house(760,380,dark);
+let sx,fl=1,o={};
+if(t<2.2){sx=300;o={bob:0}}else if(t<4){sx=300;o={bob:-Math.abs(Math.sin((t-2.2)*7))*14,tail:t*14}}else if(t<5){sx=300;o={yawn:true}}else if(t<7){sx=300+sm((t-5)/2)*430;o={bob:Math.sin(t*14)*3,tail:t*10}}else{sx=730;o={sleep:true,lie:true,tail:t*3}}
+c.fillStyle='rgba(8,6,30,'+dark*.7+')';c.fillRect(0,0,960,540);
+if(dark>0){for(const s of stars){c.globalAlpha=dark*(.5+.5*Math.sin(t*2+s[2]));c.fillStyle='#fff';c.fillRect(s[0],s[1],2,2)}c.globalAlpha=dark;c.fillStyle='#f6efd2';c.beginPath();c.arc(820,100,34,0,7);c.fill();c.globalAlpha=1}
+simba(sx,350,Object.assign({s:1.2},o));
+if(t>7){for(let i=0;i<3;i++){const k=((t-7)*.7+i/3)%1;c.globalAlpha=1-k;c.fillStyle='#fff';c.font='900 '+(20+i*8)+'px system-ui';c.fillText('Z',760+k*40+i*12,300-k*90);c.globalAlpha=1}}
+bars(sm(t/.5));text('VITÓRIA',270,72,'#F2B84B',sm((t-7.2)/.8));text('o Colosso de 1,2 kg descansa',320,24,'#FAF6EE',sm((t-7.8)/.8))}
+if(cur==='B'){room(false);c.fillStyle='rgba(0,0,0,.45)';c.fillRect(0,0,960,540);const beam=sm((t-1)/1);c.fillStyle='rgba(255,230,160,'+.25*beam+')';c.beginPath();c.moveTo(380,0);c.lineTo(580,0);c.lineTo(720,430);c.lineTo(240,430);c.fill();
+c.fillStyle='#8a3b4a';c.fillRect(250,330,460,90);c.fillRect(250,290,460,50);c.fillStyle='#6d2c3a';c.fillRect(230,310,40,110);c.fillRect(690,310,40,110);
+if(t<2)boss(t);
+const j=sm((t-2)/1.5),sx=t<2?150:150+j*330,sy=t<2?370:370-Math.sin(j*Math.PI)*120-(j>=1?90:0)*sm((t-3.5)/.3);
+simba(sx,sy,{s:1.2,tail:t*12,bob:t>5.5?-4:0});
+if(t>4){const d=sm((t-4)/1.2);c.save();c.translate(480,-20+d*190);c.fillStyle='#F2B84B';c.fillRect(-30,-6,60,12);c.beginPath();c.arc(-30,-8,10,0,7);c.arc(-30,8,10,0,7);c.arc(30,-8,10,0,7);c.arc(30,8,10,0,7);c.fill();c.restore();confetti(t-4)}
+bars(sm(t/.5));text('VITÓRIA',270,72,'#F2B84B',sm((t-6)/.8))}
+if(cur==='C'){const sun=sm((t-2)/4);const g=c.createLinearGradient(0,0,0,540);g.addColorStop(0,'rgb('+(70+sun*170)+','+(50+sun*70)+','+(80-sun*10)+')');g.addColorStop(1,'rgb('+(40+sun*200)+','+(30+sun*100)+',50)');c.fillStyle=g;c.fillRect(0,0,960,540);
+c.fillStyle='#2a1c2e';c.fillRect(0,400,960,140);
+const dw=sm((t-1.5)/1.2);c.fillStyle='#fff3c2';c.globalAlpha=.25+dw*.75;c.fillRect(380,110,200,290);c.globalAlpha=1;c.fillStyle='#3a2a2a';c.fillRect(370,100,10,300);c.fillRect(580,100,10,300);c.fillRect(370,100,220,10);
+c.fillStyle='rgba(255,170,80,'+sun*.8+')';c.beginPath();c.arc(480,260+(1-sun)*60,60+sun*40,0,7);c.fill();
+const w=sm((t-3)/3.2),sx=200+w*280,sc=1.3-w*.7;c.save();c.filter='brightness('+(1-w*.85)+')';simba(sx,360-w*40,{s:sc,tail:t*10,bob:Math.sin(t*14)*2*(1-w)});c.restore();
+if(t<2)boss(t);bars(sm(t/.5));c.fillStyle='rgba(0,0,0,'+sm((t-6.6)/1.2)+')';c.fillRect(0,0,960,540);text('VITÓRIA',270,72,'#F2B84B',sm((t-6.6)/.8))}
+if(run&&t>O.T)run=false;
+requestAnimationFrame(frame)}
+sel('A');requestAnimationFrame(frame);
+</script></body></html>

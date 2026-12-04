@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simba Colosso — Modelos dos inimigos (proposta)</title>
+<style>
+  :root{--bg:#141218;--surf:#1D1924;--elev:#272230;--ivory:#FAF6EE;--soft:#DCD3C4;--muted:#A99F91;--gold:#F2B84B;--coral:#FF5E5B;--mint:#34D399;--sky:#38BDF8;--hair:rgba(250,246,238,.14)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ivory);font:14px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:28px clamp(16px,4vw,48px) 8px}
+  h1{margin:0 0 6px;font:800 26px/1.15 "Trebuchet MS","Segoe UI",sans-serif}
+  h1 span{color:var(--gold)}
+  header p{margin:0;color:var(--soft);max-width:760px}
+  .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px clamp(16px,4vw,48px);position:sticky;top:0;z-index:5;background:rgba(20,18,24,.94);border-bottom:1px solid var(--hair);backdrop-filter:blur(6px)}
+  .bar label{display:flex;gap:6px;align-items:center;color:var(--soft);font-size:13px}
+  select,input[type=checkbox]{accent-color:var(--gold)}
+  select{background:var(--elev);color:var(--ivory);border:1px solid var(--hair);border-radius:8px;padding:6px 8px}
+  .bar small{color:var(--muted)}
+  main{padding:18px clamp(16px,4vw,48px) 48px;display:grid;gap:18px}
+  .card{background:var(--surf);border:1px solid var(--hair);border-radius:18px;padding:16px;display:grid;gap:12px;grid-template-columns:minmax(210px,260px) 1fr}
+  .card h2{margin:0;font:800 18px/1.2 "Trebuchet MS",sans-serif;color:var(--gold)}
+  .card .meta{color:var(--soft);font-size:13px}
+  .card .meta b{color:var(--ivory)}
+  .card ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:12.5px}
+  .views{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+  .view{background:#1B1821;border:1px solid var(--hair);border-radius:14px;overflow:hidden;position:relative}
+  .view span{position:absolute;left:10px;top:8px;font:700 11px/1 ui-sans-serif,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .view.new span{color:var(--mint)}
+  .view canvas{display:block;width:100%;height:auto;cursor:pointer}
+  .real{display:flex;gap:12px;align-items:center;margin-top:6px;color:var(--muted);font-size:12px}
+  .real canvas{border-radius:10px;border:1px solid var(--hair)}
+  .horde{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .horde .view canvas{cursor:default}
+  h3{margin:8px 0 0;font:800 18px "Trebuchet MS",sans-serif}
+  .note{color:var(--muted);font-size:12.5px}
+  @media(max-width:720px){.card{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>SIMBA: <span>Colosso de 1,2 kg</span> — modelos dos inimigos</h1>
+  <p>Proposta de redesenho dos 6 inimigos comuns. À esquerda de cada par está o desenho <b>atual</b> do seu arquivo; à direita, o <b>novo</b>. Tudo é desenhado em Canvas2D, sem imagens, e é animado. Clique em um quadro para ver o flash de dano.</p>
+</header>
+<div class="bar">
+  <label>Direção
+    <select id="dirSel">
+      <option value="auto">Girando (todas)</option>
+      <option value="0">→ Direita</option>
+      <option value="3.1416">← Esquerda</option>
+      <option value="-1.5708">↑ Cima</option>
+      <option value="1.5708">↓ Baixo</option>
+    </select>
+  </label>
+  <label><input type="checkbox" id="eliteChk"> Versão elite</label>
+  <label><input type="checkbox" id="hpChk"> Barra de vida (dano)</label>
+  <label><input type="checkbox" id="sprChk" checked> Horda com sprites prontos</label>
+  <small>Os quadros pequenos mostram o <b>tamanho real</b> dentro do jogo.</small>
+</div>
+<main id="main"></main>
+
+<script>
+/*__OLD__*/
+/*__SPRITES__*/
+const TAU = Math.PI * 2;
+const DEFS = [
+  { type:'poeira',   name:'Poeira Revoltada', r:15, hp:34,  spd:126, role:'Enxame básico',
+    why:['Silhueta felpuda de tufos irregulares, em vez de um polígono liso','Fios soltos e olhos grandes dão personalidade','Cinza-lilás: não briga com o Simba branco'] },
+  { type:'roomba',   name:'Robô Aspirador',   r:19, hp:56,  spd:148, role:'Perseguidor rápido',
+    why:['Para-choque na frente mostra para onde ele vai','Anel de LEDs gira e o lidar varre a sala','Poeira atrás dele reforça a velocidade'] },
+  { type:'carteiro', name:'Carteiro Furioso', r:18, hp:48,  spd:104, role:'Humano de ataque',
+    why:['Personagem completo: boné, bigode, bolsa e carta na mão','Anda com passos alternados e balança o corpo','Azul-marinho com faixa amarela, bem diferente dos outros'] },
+  { type:'chinelo',  name:'Chinelo Voador',   r:19, hp:58,  spd:156, role:'Investida em linha',
+    why:['Verde e amarelo, como o chinelo brasileiro de verdade','Solado com relevo, espessura e tira em Y','Linhas de velocidade; antes era azul, igual ao carteiro'] },
+  { type:'ventilador', name:'Ventilador Furioso', r:20, hp:68, spd:108, role:'Atirador a distância (substitui o secador)',
+    why:['Peça de sala de verdade: no lugar do secador de banheiro','Hélice girando, cabeça que oscila e rajadas de vento pela frente','Ideia de ataque: o vento empurra o Simba, e ele só pesa 1,2 kg'] },
+  { type:'gato',     name:'Gato da Sala',     r:23, hp:105, spd:162, role:'Brutamontes ágil',
+    why:['Listras de gato rajado, orelhas rosadas e cauda animada','Olhos amarelos com pupila vertical e presas','Pata levanta com garras: avisa o bote'] },
+];
+
+/* ============ helpers ============ */
+function rg(c,x0,y0,r0,x1,y1,r1,st){const g=c.createRadialGradient(x0,y0,r0,x1,y1,r1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g}
+function lg(c,x0,y0,x1,y1,st){const g=c.createLinearGradient(x0,y0,x1,y1);st.forEach(s=>g.addColorStop(s[0],s[1]));return g}
+function ell(c,x,y,rx,ry,rot=0){c.beginPath();c.ellipse(x,y,Math.abs(rx),Math.abs(ry),rot,0,TAU)}
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function eye(c,x,y,s,look,side,o={}){
+  c.save();
+  c.fillStyle='#FFFFFF';c.strokeStyle='#1B1220';c.lineWidth=Math.max(1,s*0.26);
+  ell(c,x,y,s,s*1.12);c.fill();c.stroke();
+  const px=x+look.x*s*0.38, py=y+look.y*s*0.34;
+  c.fillStyle=o.iris||'#1B1220';ell(c,px,py,s*0.62,s*0.7);c.fill();
+  if(o.iris){c.fillStyle='#1B1220';ell(c,px,py,s*0.34,s*0.4);c.fill()}
+  c.fillStyle='#FFFFFF';ell(c,px-s*0.18,py-s*0.22,s*0.17,s*0.17);c.fill();
+  // brow (angry: inner end lower)
+  c.strokeStyle=o.brow||'#1B1220';c.lineWidth=Math.max(1.4,s*0.5);c.lineCap='round';
+  c.beginPath();c.moveTo(x-side*s*1.05,y-s*0.82);c.lineTo(x+side*s*1.1,y-s*1.75);c.stroke();
+  c.restore();
+}
+
+/* ============ NOVOS MODELOS (vêm do módulo enemy_sprites.js) ============ */
+const NEW = {};
+Object.keys(EnemySprites.MODELS).forEach(k=>{const m=EnemySprites.MODELS[k];NEW[k]=(c,r,t,ang)=>m.draw(c,r,((t/m.L)%1+1)%1,ang)});
+EnemySprites.bake(Math.min(2,window.devicePixelRatio||1));
+
+/* ============ compositor ============ */
+const off=document.createElement('canvas'), octx=off.getContext('2d');
+function drawNew(c,type,x,y,r,t,ang,o={}){
+  c.save();c.translate(x,y);
+  // shadow (not flashed)
+  c.fillStyle=rg(c,0,r*0.78,0,0,r*0.78,r*1.05,[[0,'rgba(0,0,0,.45)'],[1,'rgba(0,0,0,0)']]);
+  ell(c,0,r*0.78,r*1.05,r*0.42);c.fill();
+  if(o.elite){c.strokeStyle='#F2B84B';c.lineWidth=2.5;c.beginPath();c.arc(0,0,r+5+Math.sin(t*8)*2,0,TAU);c.stroke()}
+  if(o.flash){
+    const s=c.getTransform().a, ext=Math.ceil(r*3.6*s);
+    if(off.width!==ext*2||off.height!==ext*2){off.width=ext*2;off.height=ext*2}
+    octx.setTransform(1,0,0,1,0,0);octx.clearRect(0,0,off.width,off.height);
+    octx.setTransform(s,0,0,s,ext,ext);
+    NEW[type](octx,r,t,ang,o);
+    octx.setTransform(1,0,0,1,0,0);octx.globalCompositeOperation='source-atop';octx.fillStyle='#fff';octx.fillRect(0,0,off.width,off.height);octx.globalCompositeOperation='source-over';
+    const m=c.getTransform();c.setTransform(1,0,0,1,m.e,m.f);c.drawImage(off,-ext,-ext);c.setTransform(m);
+  } else NEW[type](c,r,t,ang,o);
+  decorate(c,r,o);
+  c.restore();
+}
+function decorate(c,r,o){
+  if(o.elite){c.fillStyle='#F2B84B';c.strokeStyle='#7A520F';c.lineWidth=1.2;c.beginPath();
+    c.moveTo(-8,-r-4);c.lineTo(-9,-r-13);c.lineTo(-3,-r-8);c.lineTo(0,-r-15);c.lineTo(3,-r-8);c.lineTo(9,-r-13);c.lineTo(8,-r-4);c.closePath();c.fill();c.stroke()}
+  if(o.hp!=null&&o.hp<1){const bw=r*2;c.fillStyle='rgba(0,0,0,.65)';c.fillRect(-bw/2,-r-11,bw,4);c.fillStyle=o.elite?'#F2B84B':'#FF5E5B';c.fillRect(-bw/2,-r-11,bw*Math.max(0,o.hp),4)}
+}
+function drawOld(c,type,x,y,r,t,ang,o={}){
+  if(type==='ventilador')type='secador';
+  const e={x,y,r,type,flashTimer:o.flash?1:0,elite:!!o.elite,dir:Math.cos(ang)>=0?1:-1,angle:ang,dashAngle:ang,telegraph:0,hp:o.hp!=null?o.hp*100:100,maxHp:100};
+  OldDraw.drawEnemy(c,e,t);
+}
+function floor(c,w,h,ox=0,oy=0){
+  c.fillStyle='#2A2320';c.fillRect(0,0,w,h);
+  const bw=64,bh=32;c.lineWidth=1.5;
+  for(let row=-1;row<h/bh+1;row++){
+    const off=(row%2)?bw/2:0;
+    for(let col=-1;col<w/bw+2;col++){
+      const x=col*bw+off-ox%bw,y=row*bh-oy%bh;
+      c.fillStyle=((row*7+col*13)&3)===0?'#2E2622':'#2B2421';c.fillRect(x,y,bw,bh);
+      c.strokeStyle='#1D1714';c.strokeRect(x+.5,y+.5,bw,bh);
+    }
+  }
+}
+
+/* ============ UI ============ */
+const main=document.getElementById('main');
+const sprChk=document.getElementById('sprChk');const dirSel=document.getElementById('dirSel'),eliteChk=document.getElementById('eliteChk'),hpChk=document.getElementById('hpChk');
+const DPR=Math.min(2,window.devicePixelRatio||1);
+function mk(w,h){const cv=document.createElement('canvas');cv.width=w*DPR;cv.height=h*DPR;cv.style.aspectRatio=w+'/'+h;return cv}
+const Z=3.4, CW=300, CH=250;
+const cards=[];
+DEFS.forEach(d=>{
+  const el=document.createElement('section');el.className='card';
+  const info=document.createElement('div');
+  info.innerHTML=`<h2>${d.name}</h2><div class="meta"><b>${d.role}</b> · raio ${d.r} · vida ${d.hp} · vel ${d.spd}</div><ul>${d.why.map(w=>`<li>${w}</li>`).join('')}</ul>`;
+  const real=document.createElement('div');real.className='real';
+  const rc=mk(150,60);rc.style.width='150px';real.append(rc);real.append(Object.assign(document.createElement('span'),{textContent:'tamanho real (atual · novo)'}));
+  info.append(real);
+  const views=document.createElement('div');views.className='views';
+  const vo=document.createElement('div');vo.className='view';vo.innerHTML='<span>Atual</span>';
+  const vn=document.createElement('div');vn.className='view new';vn.innerHTML='<span>Novo</span>';
+  const co=mk(CW,CH),cn=mk(CW,CH);vo.append(co);vn.append(cn);views.append(vo,vn);
+  el.append(info,views);main.append(el);
+  const st={d,co,cn,rc,flash:0};
+  [co,cn].forEach(cv=>cv.addEventListener('click',()=>st.flash=0.18));
+  cards.push(st);
+});
+// horde section
+const hs=document.createElement('div');
+hs.innerHTML='<h3>Horda: atual × novo, lado a lado</h3><p class="note">Mesmas posições e velocidades nos dois quadros, em tamanho real e com o Simba ao centro como referência de escala. <b id="perf"></b></p>';
+const hw=document.createElement('div');hw.className='horde';
+const HW=520,HH=330;
+const vho=document.createElement('div');vho.className='view';vho.innerHTML='<span>Atual</span>';
+const vhn=document.createElement('div');vhn.className='view new';vhn.innerHTML='<span>Novo</span>';
+const ho=mk(HW,HH),hn=mk(HW,HH);vho.append(ho);vhn.append(hn);hw.append(vho,vhn);hs.append(hw);main.append(hs);
+
+// seeded horde
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const horde=[];const types=DEFS.map(d=>d.type);
+for(let i=0;i<26;i++){const d=DEFS[Math.floor(rnd()*6)];horde.push({d,a:rnd()*TAU,dist:90+rnd()*190,ph:rnd()*10,sp:0.12+rnd()*0.06})}
+function simba(c,x,y,t){
+  c.save();c.translate(x,y);
+  c.fillStyle='rgba(0,0,0,.4)';ell(c,0,9,13,5);c.fill();
+  c.strokeStyle='#38BDF8';c.globalAlpha=.5;c.lineWidth=2;c.beginPath();c.arc(0,0,22+Math.sin(t*4)*1.5,0,TAU);c.stroke();c.globalAlpha=1;
+  c.fillStyle='#FAF6EE';c.strokeStyle='#8D8576';c.lineWidth=1.5;
+  [-1,1].forEach(s=>{c.beginPath();c.moveTo(s*4,-8);c.lineTo(s*11,-17);c.lineTo(s*10,-4);c.closePath();c.fill();c.stroke()});
+  ell(c,0,0,10,10);c.fill();c.stroke();
+  c.fillStyle='#1B1220';ell(c,-3.5,-1,1.5,1.7);c.fill();ell(c,3.5,-1,1.5,1.7);c.fill();
+  c.restore();
+}
+
+const perfEMA=[0,0];const perfEl=document.getElementById('perf');
+let t0=performance.now();
+function frame(now){
+  const t=(now-t0)/1000;
+  const sel=dirSel.value;
+  const opt={elite:eliteChk.checked,hp:hpChk.checked?0.55:null};
+  cards.forEach(st=>{
+    const {d}=st;
+    const ang=sel==='auto'?t*0.8+ d.r:parseFloat(sel);
+    st.flash=Math.max(0,st.flash-1/60);
+    const o={...opt,flash:st.flash>0,dash:Math.sin(t*1.2)>0.2};
+    [[st.co,drawOld],[st.cn,drawNew]].forEach(([cv,fn])=>{
+      const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);
+      floor(c,CW,CH,0,0);
+      c.save();c.translate(CW/2,CH/2+4);c.scale(Z,Z);
+      fn(c,d.type,0,0,d.r,t,ang,o);
+      c.restore();
+    });
+    const c=st.rc.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);floor(c,150,60);
+    drawOld(c,d.type,38,34,d.r,t,ang,o);
+    drawNew(c,d.type,112,34,d.r,t,ang,o);
+  });
+  // horde
+  const tm=[0,0];
+  [[ho,drawOld],[hn,drawNew]].forEach(([cv,fn],pi)=>{
+    const c=cv.getContext('2d');c.setTransform(DPR,0,0,DPR,0,0);floor(c,HW,HH);
+    const items=horde.map(h=>{
+      const cyc=((t*h.sp+h.ph)%1);
+      const dist=h.dist*(1-cyc)+26;
+      const a=h.a+Math.sin(t*0.5+h.ph)*0.08;
+      return {h,x:HW/2+Math.cos(a)*dist*1.25,y:HH/2+Math.sin(a)*dist*0.78,ang:a+Math.PI};
+    }).sort((p,q)=>p.y-q.y);
+    simba(c,HW/2,HH/2,t);
+    const T0=performance.now();
+    items.forEach(it=>{
+      const el=opt.elite&&it.h.ph>5;
+      if(pi===1&&sprChk.checked){
+        const e={type:it.h.d.type,x:it.x,y:it.y,r:it.h.d.r*(el?1.25:1),angle:it.ang,dir:Math.cos(it.ang)>=0?1:-1,vx:Math.cos(it.ang)*50,vy:Math.sin(it.ang)*50,_ph:it.h.ph/10,elite:el,hp:opt.hp!=null?55:100,maxHp:100,flashTimer:0};
+        EnemySprites.draw(c,e,t);
+      } else fn(c,it.h.d.type,it.x,it.y,it.h.d.r,t+it.h.ph,it.ang,{...opt,elite:el,dash:false});
+    });
+    tm[pi]=performance.now()-T0;
+  });
+  perfEMA[0]+= (tm[0]-perfEMA[0])*0.05; perfEMA[1]+=(tm[1]-perfEMA[1])*0.05;
+  perfEl.textContent=`Desenho de ${horde.length} inimigos: atual ${perfEMA[0].toFixed(2)} ms · novo ${perfEMA[1].toFixed(2)} ms (${sprChk.checked?'sprites prontos':'ao vivo'}). Geração dos sprites: ${EnemySprites.state.bakeMs.toFixed(0)} ms, ${(EnemySprites.state.bytes/1e6).toFixed(1)} MB.`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

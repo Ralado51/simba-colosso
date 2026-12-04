@@ -1,0 +1,754 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIMBA — Proposta: efeitos sonoros</title>
+<style>body{margin:0;background:#141218;color:#FAF6EE;font:14px/1.5 system-ui,sans-serif;padding:22px;max-width:1180px;margin:0 auto}h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:26px 0 6px;color:#F2B84B}p.s{color:#9a93a8;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}.c{background:#1d1a24;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}.c b{font-size:14px}.c small{display:block;color:#9a93a8;font-size:12px;margin:2px 0 8px;min-height:32px}
+button{font:inherit;font-weight:700;font-size:12.5px;border:0;border-radius:99px;padding:6px 13px;margin-right:6px;cursor:pointer}.n{background:#F2B84B;color:#2a1b05}.o{background:#3b3440;color:#d6cfe3}.x{background:transparent;color:#756e84;border:1px dashed #4a4356;cursor:default;font-weight:600}
+.bar{position:sticky;top:0;background:#141218ee;padding:10px 0;z-index:5;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #2c2736}.demo button{background:#e5683b;color:#fff;padding:8px 16px}
+.note{background:#26212e;border-left:3px solid #F2B84B;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:13px}ul{margin:6px 0 0 18px;padding:0}li{margin:3px 0}</style></head><body>
+<h1>Efeitos sonoros: o que existe e o que muda</h1>
+<p class="s">Hoje o jogo tem só 13 sons (vários parecem "bipes"), e muita coisa fica muda: morte de inimigo, menus, chefes, vitória e derrota. Abaixo você ouve o <b>atual</b> e o <b>novo</b>, lado a lado. Tudo é gerado na hora, sem arquivos de áudio.</p>
+<div class="bar"><span><b>Volume</b> <input id="vol" type="range" min="0" max="1" step="0.05" value="0.7"></span><span class="demo"><button id="d1">▶ Luta de chefe (simulada)</button><button id="d2">▶ Horda (simulada)</button><button id="d3">▶ Menu e loja</button></span></div>
+<div class="note"><b>Além dos sons novos, entram:</b><ul><li><b>Posição:</b> o som sai mais pela esquerda ou direita conforme onde está na tela, e fica mais baixo se estiver longe.</li><li><b>Variação:</b> cada acerto muda um pouquinho o tom, para não cansar (hoje todo acerto soa igual).</li><li><b>Tiro automático mais suave:</b> o latido do modo automático fica mais baixo, já que ele toca o tempo todo.</li><li><b>Música abaixa</b> por um instante nos momentos grandes (pancada de chefe, fase 2, vitória), para o efeito aparecer.</li><li><b>Limite de repetição:</b> evita estourar o volume quando chegam muitos sons ao mesmo tempo.</li><li><b>Aviso do chefe:</b> o som do golpe forte cresce e acelera junto com o aviso vermelho, então dá para "ouvir" a hora de esquivar.</li></ul></div>
+<div id="root"></div>
+<script>
+const MathUtil={clamp:(v,a,b)=>Math.min(b,Math.max(a,v))};const GAME_DATA={TRACKS:[{id:'valquiria'}]};
+    class AudioEngine {
+      constructor(saveMgr) {
+        this.saveMgr = saveMgr;
+        this.ctx = null;
+        this.masterGain = null;
+        this.musicGain = null;
+        this.sfxGain = null;
+        this.compressor = null;
+        this.analyser = null;
+        this.noiseBuffer = null;
+
+        this.activeTrackId = saveMgr.data.equippedTrack || 'valquiria';
+        this.savedTrackId = this.activeTrackId;
+        this.isPlayingMusic = false;
+        this.intense = false;
+        this.stepIndex = 0;
+        this.nextNoteTime = 0;
+        this.schedulerTimer = null;
+        this.lastHitSfxTime = 0;
+        this.lastCoinSfxTime = 0;
+        this.lastEvoShotTime = 0;
+        this.fftBins = new Uint8Array(32);
+      }
+
+      ensureContext() {
+        if (this.ctx) {
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return true;
+        }
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return false;
+        try {
+          this.ctx = new AudioCtx();
+          this.compressor = this.ctx.createDynamicsCompressor();
+          this.compressor.threshold.value = -16;
+          this.compressor.knee.value = 18;
+          this.compressor.ratio.value = 6;
+          this.compressor.attack.value = 0.005;
+          this.compressor.release.value = 0.15;
+
+          this.masterGain = this.ctx.createGain();
+          this.musicGain = this.ctx.createGain();
+          this.sfxGain = this.ctx.createGain();
+          this.analyser = this.ctx.createAnalyser();
+          this.analyser.fftSize = 64;
+          this.analyser.smoothingTimeConstant = 0.78;
+
+          this.musicGain.connect(this.analyser);
+          this.analyser.connect(this.compressor);
+          this.sfxGain.connect(this.compressor);
+          this.compressor.connect(this.masterGain);
+          this.masterGain.connect(this.ctx.destination);
+
+          // Pre-build 1 second white-noise buffer for drums/barks/wind
+          const len = this.ctx.sampleRate;
+          this.noiseBuffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const data = this.noiseBuffer.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = Math.random() * 2 - 1;
+          }
+
+          this.applyVolumes();
+          return true;
+        } catch (err) {
+          this.ctx = null;
+          return false;
+        }
+      }
+
+      unlock(autoStartMusic = false) {
+        const ok = this.ensureContext();
+        if (ok && autoStartMusic && !this.isPlayingMusic) {
+          this.startMusic();
+        }
+      }
+
+      applyVolumes() {
+        if (!this.ctx || !this.masterGain) return;
+        const s = this.saveMgr.data.settings;
+        const now = this.ctx.currentTime;
+        const m = s.muted ? 0 : MathUtil.clamp(s.masterVol, 0, 1);
+        this.masterGain.gain.setTargetAtTime(m, now, 0.02);
+        this.musicGain.gain.setTargetAtTime(MathUtil.clamp(s.musicVol, 0, 1) * 0.42, now, 0.02);
+        this.sfxGain.gain.setTargetAtTime(MathUtil.clamp(s.sfxVol, 0, 1) * 0.68, now, 0.02);
+      }
+
+      getTrackObj(id) {
+        return GAME_DATA.TRACKS.find(t => t.id === id) || GAME_DATA.TRACKS[0];
+      }
+
+      setTrack(trackId) {
+        this.activeTrackId = trackId;
+        this.savedTrackId = trackId;
+      }
+
+      previewTrack(trackId) {
+        this.activeTrackId = trackId;
+        if (this.ensureContext() && !this.isPlayingMusic) {
+          this.startMusic();
+        }
+      }
+
+      restoreTrack() {
+        this.activeTrackId = this.savedTrackId || this.saveMgr.data.equippedTrack || 'valquiria';
+      }
+
+      setIntensity(flag) {
+        this.intense = !!flag;
+      }
+
+      startMusic() {
+        if (!this.ensureContext()) return;
+        if (this.isPlayingMusic) return;
+        this.isPlayingMusic = true;
+        this.stepIndex = 0;
+        this.nextNoteTime = this.ctx.currentTime + 0.05;
+        this.schedulerTimer = setInterval(() => this.scheduleLoop(), 25);
+      }
+
+      stopMusic() {
+        this.isPlayingMusic = false;
+        if (this.schedulerTimer) {
+          clearInterval(this.schedulerTimer);
+          this.schedulerTimer = null;
+        }
+      }
+
+      toggleMusic() {
+        if (this.isPlayingMusic) {
+          this.stopMusic();
+        } else {
+          this.startMusic();
+        }
+        return this.isPlayingMusic;
+      }
+
+      scheduleLoop() {
+        if (!this.ctx || !this.isPlayingMusic) return;
+        const track = this.getTrackObj(this.activeTrackId);
+        const bpm = track.bpm + (this.intense ? 8 : 0);
+        const stepDur = 60 / bpm / 4; // 16th note
+        while (this.nextNoteTime < this.ctx.currentTime + 0.12) {
+          this.playTrackStep(track, this.stepIndex, this.nextNoteTime, stepDur);
+          this.nextNoteTime += stepDur;
+          this.stepIndex = (this.stepIndex + 1) % 64;
+        }
+      }
+
+      playTrackStep(track, step, time, stepDur) {
+        const barStep = step % 16;
+        const barIndex = Math.floor(step / 16) % 4;
+        const chordIdx = Math.floor(step / 8) % track.bassProg.length;
+        const bassFreq = track.bassProg[chordIdx];
+
+        // Kick drum
+        const kickPattern = track.id === 'metal'
+          ? (barStep % 2 === 0 && barStep < 8) || barStep === 8 || barStep === 12
+          : (track.id === 'bossa' ? (barStep === 0 || barStep === 3 || barStep === 6 || barStep === 10 || barStep === 14) : barStep % 4 === 0);
+        if (kickPattern || (this.intense && barStep % 4 === 0)) {
+          this.trigKick(time, track.id === 'metal' ? 0.36 : 0.28);
+        }
+
+        // Snare / Rim
+        const snarePattern = track.id === 'bossa'
+          ? (barStep === 4 || barStep === 11)
+          : (barStep === 4 || barStep === 12);
+        if (snarePattern) {
+          this.trigSnare(time, track.id === 'bossa' ? 0.08 : 0.16);
+        }
+
+        // Hi-hat
+        if (barStep % 2 === 1 || (this.intense && barStep % 2 === 0)) {
+          this.trigHat(time, barStep % 4 === 2 ? 0.07 : 0.04);
+        }
+
+        // Bassline
+        const playBass = track.id === 'synthwave'
+          ? true
+          : (track.id === 'bossa' ? (barStep === 0 || barStep === 3 || barStep === 8 || barStep === 11) : (barStep % 2 === 0));
+        if (playBass) {
+          const oct = (track.id === 'synthwave' && barStep % 2 === 1) ? 2 : 1;
+          this.trigTone(bassFreq * oct, time, stepDur * 1.4, track.bassWave, 0.14, 480);
+        }
+
+        // Lead / Melody
+        const patIdx = track.leadPattern[barStep];
+        if (patIdx >= 0) {
+          const shift = (barIndex === 2) ? 1 : (barIndex === 3 ? -1 : 0);
+          const idx = MathUtil.clamp(patIdx + shift, 0, track.scale.length - 1);
+          const freq = track.scale[idx];
+          this.trigTone(freq, time, stepDur * 1.6, track.wave, 0.12, 2400);
+          if (this.intense && barStep % 2 === 0) {
+            this.trigTone(freq * 2, time, stepDur * 0.9, 'triangle', 0.055, 3400);
+          }
+        }
+
+        // Arpeggio / Harmony sparkle on even beats
+        if (barStep % 4 === 0 || (this.intense && barStep % 2 === 0)) {
+          const arpNote = track.scale[(barStep + barIndex) % track.scale.length] * (track.id === 'opera' ? 1.5 : 1);
+          this.trigTone(arpNote, time, stepDur * 1.1, 'sine', 0.055, 2800);
+        }
+      }
+
+      trigTone(freq, time, dur, type, vol, cutoff = 2200) {
+        if (!this.ctx || !this.musicGain) return;
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, time);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(cutoff, time);
+
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.linearRampToValueAtTime(vol, time + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.musicGain);
+        osc.start(time);
+        osc.stop(time + dur + 0.02);
+      }
+
+      trigKick(time, vol = 0.3) {
+        if (!this.ctx || !this.musicGain) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(145, time);
+        osc.frequency.exponentialRampToValueAtTime(42, time + 0.13);
+        gain.gain.setValueAtTime(vol, time);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.15);
+        osc.connect(gain);
+        gain.connect(this.musicGain);
+        osc.start(time);
+        osc.stop(time + 0.16);
+      }
+
+      trigSnare(time, vol = 0.14) {
+        if (!this.ctx || !this.musicGain || !this.noiseBuffer) return;
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1750, time);
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(vol, time);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.11);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.musicGain);
+        src.start(time);
+        src.stop(time + 0.12);
+      }
+
+      trigHat(time, vol = 0.05) {
+        if (!this.ctx || !this.musicGain || !this.noiseBuffer) return;
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.setValueAtTime(6500, time);
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(vol, time);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.045);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.musicGain);
+        src.start(time);
+        src.stop(time + 0.05);
+      }
+
+      getSpectrum(outArr) {
+        const len = outArr.length;
+        if (this.analyser && this.isPlayingMusic && !this.saveMgr.data.settings.muted) {
+          this.analyser.getByteFrequencyData(this.fftBins);
+          for (let i = 0; i < len; i++) {
+            outArr[i] = this.fftBins[i % this.fftBins.length] / 255;
+          }
+          return true;
+        }
+        for (let i = 0; i < len; i++) outArr[i] *= 0.85;
+        return false;
+      }
+
+      // ==================== SFX SYNTHESIZER ====================
+      playBark(charged = false) {
+        if (!this.ensureContext() || !this.sfxGain) return;
+        const now = this.ctx.currentTime;
+        // High-pitched energetic chihuahua bark formant sweep!
+        const base = charged ? 640 : 780 + Math.random() * 140;
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(base * 0.72, now);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.45, now + 0.035);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.65, now + (charged ? 0.22 : 0.11));
+
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(charged ? 1500 : 1950, now);
+        filter.Q.value = 2.4;
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(charged ? 0.34 : 0.18, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + (charged ? 0.24 : 0.13));
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.26);
+
+        if (charged) {
+          this.trigSfxTone(190, now, 0.25, 'sine', 0.26);
+        }
+      }
+
+      playCoin(combo = 1) {
+        if (!this.ensureContext() || !this.sfxGain) return;
+        const now = this.ctx.currentTime;
+        if (now - this.lastCoinSfxTime < 0.035) return;
+        this.lastCoinSfxTime = now;
+        const pitchBoost = Math.min(1.5, 1 + combo * 0.02);
+        this.trigSfxTone(987.77 * pitchBoost, now, 0.07, 'sine', 0.14);
+        this.trigSfxTone(1318.51 * pitchBoost, now + 0.045, 0.11, 'sine', 0.14);
+      }
+
+      playHit(crit = false, evolved = false) {
+        if (!this.ensureContext() || !this.sfxGain) return;
+        const now = this.ctx.currentTime;
+        if (!crit && !evolved && now - this.lastHitSfxTime < 0.045) return;
+        if (evolved && now - this.lastHitSfxTime < 0.05) return;
+        this.lastHitSfxTime = now;
+        this.trigSfxTone(crit ? 520 : 240 + Math.random() * 80, now, crit ? 0.09 : 0.05, crit ? 'triangle' : 'square', crit ? 0.13 : 0.065);
+        if (evolved) {
+          this.trigSfxTone(crit ? 680 : 390, now, 0.11, 'triangle', 0.13);
+          this.trigSfxTone(150, now, 0.09, 'sine', 0.12);
+        }
+      }
+
+      playEvolvedShot() {
+        if (!this.ensureContext() || !this.sfxGain) return;
+        const now = this.ctx.currentTime;
+        if (now - this.lastEvoShotTime < 0.14) return;
+        this.lastEvoShotTime = now;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(330, now + 0.11);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.15, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.15);
+        this.trigSfxTone(880, now + 0.02, 0.12, 'sine', 0.11);
+      }
+
+      playPerfectDodge() {
+        if (!this.ensureContext() || !this.sfxGain) return;
+        const now = this.ctx.currentTime;
+        this.trigSfxTone(783.99, now, 0.09, 'triangle', 0.18);
+        this.trigSfxTone(1174.66, now + 0.045, 0.11, 'triangle', 0.18);
+        this.trigSfxTone(1567.98, now + 0.075, 0.12, 'sine', 0.13);
+      }
+
+      playDash() {
+        if (!this.ensureContext() || !this.sfxGain || !this.noiseBuffer) return;
+        const now = this.ctx.currentTime;
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(750, now);
+        filter.frequency.exponentialRampToValueAtTime(2800, now + 0.15);
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.sfxGain);
+        src.start(now);
+        src.stop(now + 0.2);
+      }
+
+      playFury() {
+        if (!this.ensureContext() || !this.sfxGain) return;
+        const now = this.ctx.currentTime;
+        [261.63, 329.63, 392.00, 523.25, 783.99].forEach((f, idx) => {
+          this.trigSfxTone(f, now + idx * 0.045, 0.28, 'sawtooth', 0.14);
+        });
+      }
+
+      playPropBreak() {
+        if (!this.ensureContext() || !this.sfxGain || !this.noiseBuffer) return;
+        const now = this.ctx.currentTime;
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(1400, now);
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.sfxGain);
+        src.start(now);
+        src.stop(now + 0.15);
+        this.trigSfxTone(180, now, 0.1, 'triangle', 0.15);
+      }
+
+      playLevelUp() {
+        if (!this.ensureContext() || !this.sfxGain) return;
+        const now = this.ctx.currentTime;
+        [392.00, 493.88, 587.33, 783.99].forEach((f, idx) => {
+          this.trigSfxTone(f, now + idx * 0.065, 0.24, 'triangle', 0.17);
+        });
+      }
+
+      playBossWarning() {
+        if (!this.ensureContext() || !this.sfxGain) return;
+        const now = this.ctx.currentTime;
+        for (let i = 0; i < 3; i++) {
+          const t = now + i * 0.24;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, t);
+          osc.frequency.linearRampToValueAtTime(135, t + 0.2);
+          gain.gain.setValueAtTime(0.22, t);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+          osc.connect(gain);
+          gain.connect(this.sfxGain);
+          osc.start(t);
+          osc.stop(t + 0.23);
+        }
+      }
+
+      playBuy() {
+        if (!this.ensureContext() || !this.sfxGain) return;
+        const now = this.ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          this.trigSfxTone(f, now + i * 0.04, 0.16, 'triangle', 0.15);
+        });
+      }
+
+      playHurt() {
+        if (!this.ensureContext() || !this.sfxGain) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(360, now);
+        osc.frequency.exponentialRampToValueAtTime(110, now + 0.18);
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.21);
+      }
+
+      playEvo() {
+        if (!this.ensureContext() || !this.sfxGain) return;
+        const now = this.ctx.currentTime;
+        [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98].forEach((f, i) => {
+          this.trigSfxTone(f, now + i * 0.055, 0.3, 'triangle', 0.17);
+        });
+      }
+
+      trigSfxTone(freq, time, dur, type, vol) {
+        if (!this.ctx || !this.sfxGain) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(0.0001, time);
+        gain.gain.linearRampToValueAtTime(vol, time + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, time + dur);
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start(time);
+        osc.stop(time + dur + 0.02);
+      }
+    }
+
+/* SfxFX — novo conjunto de efeitos sonoros (WebAudio procedural, sem arquivos).
+   SfxFX.play(audioEngine, nome, { pan:-1..1, vol:0..1.5, dur, combo, big })        */
+(function (g) {
+  'use strict';
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const R = (x, s) => x * (1 + (Math.random() * 2 - 1) * (s === undefined ? 0.05 : s));
+  const N = { C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392, A4: 440, B4: 493.88, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880, B5: 987.77, C6: 1046.5, D6: 1174.66, E6: 1318.51, G6: 1567.98, C7: 2093 };
+
+  /* ---------- primitivas ---------- */
+  function env(gn, t, atk, vol, d) {
+    gn.gain.setValueAtTime(0.0001, t);
+    gn.gain.linearRampToValueAtTime(vol, t + atk);
+    gn.gain.exponentialRampToValueAtTime(0.0001, t + atk + d);
+  }
+  // tom: f (Hz) -> o.to (glide), o.lp / o.bp(+q) filtro, o.am (Hz) tremolo, o.vib (Hz) vibrato, o.det
+  function T(S, t, f, d, type, vol, o) {
+    o = o || {}; const c = S.ctx, os = c.createOscillator(), gn = c.createGain();
+    os.type = type; os.frequency.setValueAtTime(f, t);
+    if (o.to) os.frequency.exponentialRampToValueAtTime(Math.max(20, o.to), t + (o.glide || d));
+    if (o.det) os.detune.value = o.det;
+    let node = os;
+    if (o.lp || o.bp || o.hp) {
+      const fl = c.createBiquadFilter(); fl.type = o.lp ? 'lowpass' : (o.bp ? 'bandpass' : 'highpass');
+      fl.frequency.setValueAtTime(o.lp || o.bp || o.hp, t); if (o.q) fl.Q.value = o.q;
+      if (o.fto) fl.frequency.exponentialRampToValueAtTime(Math.max(30, o.fto), t + d);
+      node.connect(fl); node = fl;
+    }
+    if (o.am) {
+      const l = c.createOscillator(), lg = c.createGain(), am = c.createGain(), dp = o.amd || 0.5;
+      l.frequency.value = o.am; lg.gain.value = dp; am.gain.value = 1 - dp; l.connect(lg); lg.connect(am.gain);
+      node.connect(am); node = am; l.start(t); l.stop(t + d + 0.1);
+    }
+    if (o.vib) {
+      const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = o.vib; lg.gain.value = (o.vibd || 0.03) * f;
+      l.connect(lg); lg.connect(os.frequency); l.start(t); l.stop(t + d + 0.1);
+    }
+    node.connect(gn); gn.connect(S.out);
+    env(gn, t, o.atk || 0.006, vol, d);
+    os.start(t); os.stop(t + d + (o.atk || 0.006) + 0.05);
+  }
+  // ruído filtrado: o.f -> o.to (varredura), o.ft tipo, o.q
+  function Nz(S, t, d, vol, o) {
+    o = o || {}; const c = S.ctx, src = c.createBufferSource(), gn = c.createGain(), fl = c.createBiquadFilter();
+    src.buffer = S.nb; src.loop = true; src.playbackRate.value = o.rate || 1;
+    fl.type = o.ft || 'bandpass'; fl.frequency.setValueAtTime(o.f || 1500, t); fl.Q.value = o.q || 0.9;
+    if (o.to) fl.frequency.exponentialRampToValueAtTime(Math.max(30, o.to), t + d);
+    let node = fl; src.connect(fl);
+    if (o.am) {
+      const l = c.createOscillator(), lg = c.createGain(), am = c.createGain(), dp = o.amd || 0.6;
+      l.frequency.value = o.am; lg.gain.value = dp; am.gain.value = 1 - dp; l.connect(lg); lg.connect(am.gain);
+      node.connect(am); node = am; l.start(t); l.stop(t + d + 0.1);
+    }
+    node.connect(gn); gn.connect(S.out);
+    env(gn, t, o.atk || 0.004, vol, d);
+    src.start(t, Math.random() * 0.5); src.stop(t + d + (o.atk || 0.004) + 0.05);
+  }
+  const bell = (S, t, f, d, vol) => { T(S, t, f, d, 'sine', vol); T(S, t, f * 2.01, d * 0.55, 'sine', vol * 0.35); T(S, t, f * 3.0, d * 0.25, 'sine', vol * 0.15); };
+  const sparkle = (S, t, n, f0, step, vol) => { for (let i = 0; i < n; i++) T(S, t + i * step, f0 * Math.pow(1.122, (i * 3) % 12) * (1 + (i > 5 ? 1 : 0)), 0.09, 'sine', vol); };
+
+  /* ---------- sons ---------- */
+  const SND = {
+    /* — Simba — */
+    bark(S, t, o) {
+      const auto = o.soft, b = R(auto ? 980 : 1020, 0.1), v = auto ? 0.075 : 0.15, d = auto ? 0.07 : 0.1;
+      T(S, t, b * 0.7, d, 'sawtooth', v, { to: b * 1.35, glide: 0.03, bp: 1500, q: 2.2, atk: 0.004 });
+      T(S, t + 0.025, b * 1.3, d * 0.8, 'sawtooth', v * 0.7, { to: b * 0.8, bp: 2700, q: 3, atk: 0.004 });
+      Nz(S, t, 0.03, v * 0.5, { ft: 'highpass', f: 3500 });
+    },
+    barkCharged(S, t, o) {
+      const b = R(560, 0.04);
+      for (let i = 0; i < 2; i++) {
+        const tt = t + i * 0.1;
+        T(S, tt, b * 0.8, 0.14, 'sawtooth', 0.26, { to: b * 1.3, glide: 0.04, bp: 1100, q: 1.8 });
+        T(S, tt + 0.01, b * 1.9, 0.12, 'sawtooth', 0.14, { to: b * 1.2, bp: 2300, q: 2.5 });
+      }
+      T(S, t, 150, 0.22, 'sine', 0.3, { to: 70 }); Nz(S, t, 0.1, 0.12, { ft: 'lowpass', f: 1500 });
+    },
+    dash(S, t, o) {
+      Nz(S, t, 0.2, 0.2, { f: 600, to: 3200, q: 1.1, atk: 0.02 });
+      T(S, t, 260, 0.16, 'sine', 0.08, { to: 880 });
+    },
+    dodge(S, t) {
+      [N.G5, N.D6, N.G6].forEach((f, i) => bell(S, t + i * 0.05, f, 0.22, 0.12));
+      Nz(S, t + 0.04, 0.25, 0.05, { ft: 'highpass', f: 6000 });
+    },
+    hurt(S, t) {
+      T(S, t, 700, 0.26, 'triangle', 0.22, { to: 1500, glide: 0.07, vib: 28, vibd: 0.05, bp: 1800, q: 1.2 });
+      T(S, t + 0.07, 1500, 0.2, 'triangle', 0.16, { to: 560, vib: 30, vibd: 0.04 });
+      T(S, t, 110, 0.1, 'sine', 0.22, { to: 55 });
+    },
+    fury(S, t) {
+      T(S, t, 110, 0.55, 'sawtooth', 0.14, { to: 520, lp: 300, fto: 5000 });
+      Nz(S, t, 0.5, 0.12, { ft: 'highpass', f: 400, to: 7000, atk: 0.3 });
+      [N.C4, N.G4, N.C5, N.E5, N.G5].forEach((f, i) => T(S, t + 0.5 + i * 0.012, f, 0.55, 'sawtooth', 0.09, { lp: 2600 }));
+      T(S, t + 0.5, 60, 0.6, 'sine', 0.38, { to: 38 }); Nz(S, t + 0.5, 0.25, 0.2, { ft: 'lowpass', f: 1800, to: 200 });
+    },
+    furyEnd(S, t) { T(S, t, 600, 0.3, 'triangle', 0.1, { to: 140 }); },
+    /* — combate — */
+    hit(S, t, o) {
+      const k = o.big ? 0.7 : 1;
+      Nz(S, t, 0.05, 0.12, { f: R(1900, 0.2), q: 1.4 });
+      T(S, t, R(250 * k, 0.12), 0.06, 'square', 0.06, { to: 120 * k, lp: 1800 });
+    },
+    crit(S, t) {
+      Nz(S, t, 0.06, 0.14, { f: 2400, q: 1.2 }); T(S, t, 320, 0.07, 'square', 0.08, { to: 150, lp: 2200 });
+      bell(S, t + 0.005, R(1568, 0.03), 0.16, 0.1);
+    },
+    killPoeira(S, t) { Nz(S, t, 0.16, 0.14, { ft: 'lowpass', f: 1100, to: 300 }); T(S, t, 420, 0.1, 'sine', 0.08, { to: 190 }); },
+    killRoomba(S, t) { T(S, t, 720, 0.26, 'square', 0.07, { to: 110, lp: 2400, am: 40, amd: 0.5 }); T(S, t + 0.02, 1500, 0.06, 'square', 0.05); Nz(S, t, 0.08, 0.08, { f: 3000 }); },
+    killMeia(S, t) { T(S, t, 800, 0.16, 'triangle', 0.1, { to: 1500, glide: 0.06 }); T(S, t + 0.06, 1500, 0.12, 'triangle', 0.08, { to: 520 }); Nz(S, t, 0.1, 0.07, { ft: 'lowpass', f: 900 }); },
+    killChinelo(S, t) { Nz(S, t, 0.05, 0.22, { f: 2600, q: 1.2 }); T(S, t, 230, 0.09, 'sine', 0.2, { to: 80 }); },
+    killSecador(S, t) { Nz(S, t, 0.3, 0.15, { f: 2200, to: 260, q: 0.8 }); T(S, t, 320, 0.26, 'sawtooth', 0.06, { to: 90, lp: 900 }); },
+    killGato(S, t) { T(S, t, 520, 0.36, 'sawtooth', 0.22, { to: 440, bp: 1000, fto: 1900, q: 2.5, vib: 9, vibd: 0.04 }); T(S, t + 0.1, 900, 0.22, 'sawtooth', 0.14, { to: 420, bp: 1800, q: 2 }); },
+    propBreak(S, t) {
+      Nz(S, t, 0.14, 0.2, { ft: 'lowpass', f: 2600, to: 500 }); T(S, t, 190, 0.1, 'triangle', 0.18, { to: 100 });
+      T(S, t + 0.03, 130, 0.09, 'triangle', 0.12, { to: 80 }); for (let i = 0; i < 3; i++) T(S, t + 0.05 + i * 0.035, R(2400, 0.3), 0.03, 'square', 0.03);
+    },
+    /* — coletáveis — */
+    coin(S, t, o) {
+      const p = Math.min(1.5, 1 + (o.combo || 1) * 0.02);
+      bell(S, t, 1318.5 * p, 0.14, 0.1); bell(S, t + 0.05, 1760 * p, 0.18, 0.1);
+    },
+    xp(S, t, o) { const p = 1 + Math.min(0.6, (o.combo || 0) * 0.03); T(S, t, 1500 * p, 0.06, 'sine', 0.06, { to: 1950 * p }); },
+    chest(S, t) {
+      T(S, t, 110, 0.18, 'sawtooth', 0.08, { to: 190, lp: 600 }); Nz(S, t, 0.14, 0.08, { f: 900 });
+      [N.C5, N.E5, N.G5, N.C6, N.E6].forEach((f, i) => bell(S, t + 0.2 + i * 0.06, f, 0.3, 0.1)); Nz(S, t + 0.3, 0.4, 0.05, { ft: 'highpass', f: 7000 });
+    },
+    /* — progressão / UI — */
+    levelUp(S, t) {
+      [N.G4, N.B4, N.D5, N.G5].forEach((f, i) => { T(S, t + i * 0.07, f, 0.28, 'triangle', 0.14); T(S, t + i * 0.07, f * 2, 0.2, 'square', 0.03, { lp: 3000 }); });
+      [N.G5, N.B5, N.D6].forEach(f => bell(S, t + 0.3, f, 0.5, 0.08)); sparkle(S, t + 0.3, 6, 2400, 0.04, 0.03);
+    },
+    evo(S, t) {
+      Nz(S, t, 0.5, 0.12, { f: 300, to: 6000, q: 0.8, atk: 0.3 });
+      [N.C5, N.E5, N.G5, N.C6, N.E6, N.G6].forEach((f, i) => T(S, t + 0.1 + i * 0.06, f, 0.5, 'triangle', 0.13));
+      [N.C4, N.G4, N.C5].forEach(f => { T(S, t + 0.5, f, 0.8, 'sawtooth', 0.06, { lp: 1800, det: -6 }); T(S, t + 0.5, f, 0.8, 'sawtooth', 0.06, { lp: 1800, det: 6 }); });
+      sparkle(S, t + 0.5, 10, 2200, 0.05, 0.035); T(S, t + 0.5, 55, 0.5, 'sine', 0.28, { to: 40 });
+    },
+    buy(S, t) { Nz(S, t, 0.03, 0.1, { ft: 'highpass', f: 4000 }); bell(S, t + 0.03, N.G6, 0.35, 0.11); bell(S, t + 0.1, N.C7, 0.5, 0.11); },
+    error(S, t) { for (let i = 0; i < 2; i++) T(S, t + i * 0.1, 190, 0.08, 'square', 0.09, { to: 140, lp: 900 }); },
+    click(S, t) { T(S, t, 760, 0.035, 'sine', 0.08, { to: 620 }); Nz(S, t, 0.012, 0.05, { ft: 'highpass', f: 3500 }); },
+    hover(S, t) { T(S, t, 540, 0.022, 'sine', 0.035); },
+    tab(S, t) { T(S, t, 600, 0.05, 'triangle', 0.07, { to: 820 }); },
+    equip(S, t) { Nz(S, t, 0.04, 0.1, { f: 2000 }); T(S, t, 440, 0.12, 'triangle', 0.1, { to: 660 }); bell(S, t + 0.06, N.A5, 0.2, 0.07); },
+    achievement(S, t) { [N.E6, N.G6, N.C7].forEach((f, i) => bell(S, t + i * 0.08, f, 0.5, 0.1)); sparkle(S, t + 0.2, 8, 2800, 0.05, 0.03); },
+    waveStart(S, t) {
+      T(S, t, 196, 0.45, 'sawtooth', 0.12, { lp: 1000, atk: 0.05 }); T(S, t, 247, 0.45, 'sawtooth', 0.1, { lp: 1000, atk: 0.05 });
+      T(S, t + 0.12, 294, 0.4, 'sawtooth', 0.09, { lp: 1100, atk: 0.04 }); T(S, t, 98, 0.45, 'sine', 0.18);
+    },
+    waveClear(S, t) {
+      [N.C5, N.E5, N.G5, N.C6].forEach((f, i) => T(S, t + i * 0.08, f, 0.25, 'triangle', 0.13));
+      for (let i = 0; i < 8; i++) bell(S, t + 0.35 + i * 0.045, R(1500 + (i % 3) * 300, 0.05), 0.12, 0.05);
+    },
+    victory(S, t) {
+      const mel = [[N.C5, 0], [N.E5, 0.14], [N.G5, 0.28], [N.C6, 0.42], [N.G5, 0.7], [N.C6, 0.84], [N.E6, 1.0]];
+      mel.forEach(([f, d]) => { T(S, t + d, f, 0.35, 'triangle', 0.15); T(S, t + d, f, 0.3, 'square', 0.04, { lp: 2400 }); });
+      [N.C4, N.E4, N.G4, N.C5].forEach(f => T(S, t + 1.1, f, 1.4, 'sawtooth', 0.07, { lp: 1800 }));
+      [N.C6, N.E6, N.G6, N.C7].forEach((f, i) => bell(S, t + 1.1 + i * 0.07, f, 1.2, 0.09)); sparkle(S, t + 1.2, 14, 2400, 0.07, 0.03);
+      T(S, t + 1.1, 65, 0.8, 'sine', 0.3, { to: 45 });
+    },
+    defeat(S, t) {
+      [N.G4, 369.99, N.F4, 311.13].forEach((f, i) => T(S, t + i * 0.3, f, i === 3 ? 0.9 : 0.28, 'triangle', 0.14, { to: i === 3 ? f * 0.82 : 0, glide: 0.9, vib: i === 3 ? 6 : 0, vibd: 0.02, lp: 1400 }));
+      T(S, t + 0.9, 80, 0.8, 'sine', 0.2, { to: 50 });
+    },
+    /* — chefes — */
+    bossIntro(S, t) {
+      for (let i = 0; i < 3; i++) {
+        const tt = t + i * 0.3;
+        T(S, tt, 110 * (1 + i * 0.12), 0.32, 'sawtooth', 0.15, { lp: 600, det: -8, atk: 0.03 }); T(S, tt, 165 * (1 + i * 0.12), 0.32, 'sawtooth', 0.1, { lp: 700, det: 8, atk: 0.03 });
+      }
+      T(S, t + 0.9, 90, 0.7, 'sawtooth', 0.2, { to: 55, lp: 700, am: 24, amd: 0.6 }); T(S, t + 0.9, 45, 0.7, 'sine', 0.35, { to: 32 }); Nz(S, t + 0.9, 0.6, 0.1, { ft: 'lowpass', f: 500, to: 120 });
+    },
+    bossTele(S, t, o) {
+      const d = clamp(o.dur || 1, 0.4, 1.6);
+      T(S, t, 140, d, 'sawtooth', 0.09, { to: 680, lp: 500, fto: 3200, atk: d * 0.5 });
+      Nz(S, t, d, 0.08, { ft: 'highpass', f: 800, to: 6000, atk: d * 0.7 });
+      let tick = 0, tt = 0, gap = 0.16; while (tt < d - 0.05) { T(S, t + tt, 1500 + tick * 55, 0.03, 'square', 0.045, { lp: 3000 }); gap = Math.max(0.045, gap * 0.82); tt += gap; tick++; }
+    },
+    bossSlam(S, t) {
+      T(S, t, 130, 0.5, 'sine', 0.5, { to: 32 }); Nz(S, t, 0.3, 0.3, { ft: 'lowpass', f: 1800, to: 150 }); Nz(S, t, 0.06, 0.2, { ft: 'highpass', f: 3500 });
+      T(S, t, 220, 0.18, 'square', 0.1, { to: 60, lp: 700 });
+    },
+    bossSweep(S, t) { Nz(S, t, 0.34, 0.22, { f: 350, to: 2000, q: 1.2, atk: 0.12 }); Nz(S, t + 0.15, 0.2, 0.15, { f: 1800, to: 400 }); T(S, t, 120, 0.3, 'sine', 0.15, { to: 70 }); },
+    bossRoll(S, t) { Nz(S, t, 0.8, 0.25, { ft: 'lowpass', f: 330, q: 0.5, am: 17, amd: 0.5, atk: 0.1 }); T(S, t, 70, 0.8, 'sine', 0.22, { to: 55, am: 17, amd: 0.4 }); },
+    bossBeam(S, t) {
+      T(S, t, 2000, 0.32, 'sawtooth', 0.12, { to: 180, lp: 6000 }); T(S, t, 90, 0.32, 'square', 0.12, { am: 55, amd: 0.7, lp: 600 }); Nz(S, t, 0.28, 0.14, { ft: 'highpass', f: 5000 }); T(S, t, 60, 0.3, 'sine', 0.25, { to: 40 });
+    },
+    bossStun(S, t) {
+      T(S, t, 320, 0.14, 'sine', 0.3, { to: 70 }); Nz(S, t, 0.05, 0.12, { f: 1500 });
+      [N.C6, N.G5, N.E5].forEach((f, i) => bell(S, t + 0.1 + i * 0.1, f, 0.22, 0.1));
+      T(S, t + 0.12, 700, 0.35, 'triangle', 0.05, { to: 500, vib: 12, vibd: 0.07 });
+    },
+    bossPhase2(S, t) {
+      T(S, t, 150, 0.8, 'sawtooth', 0.2, { to: 62, lp: 1100, fto: 280, am: 22, amd: 0.6 }); T(S, t, 156, 0.8, 'sawtooth', 0.12, { to: 66, lp: 1000, det: 14, am: 22, amd: 0.6 });
+      T(S, t, 48, 0.7, 'sine', 0.4, { to: 32 }); Nz(S, t, 0.7, 0.12, { ft: 'lowpass', f: 900, to: 150 });
+    },
+    bossDeath(S, t) {
+      for (let i = 0; i < 4; i++) { const tt = t + i * 0.16; Nz(S, tt, 0.22, 0.2, { ft: 'lowpass', f: 2200 - i * 300, to: 200 }); T(S, tt, 160 - i * 20, 0.2, 'sine', 0.3, { to: 40 }); }
+      Nz(S, t + 0.6, 0.9, 0.3, { ft: 'lowpass', f: 1800, to: 120 }); T(S, t + 0.6, 90, 1, 'sine', 0.5, { to: 28 });
+      [N.C5, N.E5, N.G5, N.C6, N.E6, N.G6, N.C7].forEach((f, i) => bell(S, t + 1.0 + i * 0.07, f, 0.9, 0.08)); sparkle(S, t + 1.1, 14, 2400, 0.06, 0.03);
+    },
+    shotPelo(S, t) { Nz(S, t, 0.09, 0.08, { ft: 'lowpass', f: 1400, to: 500 }); },
+    shotChinelo(S, t) { Nz(S, t, 0.06, 0.1, { f: 1500, to: 800, q: 1.3 }); T(S, t, 300, 0.09, 'triangle', 0.08, { to: 520 }); },
+    shotStatic(S, t) { Nz(S, t, 0.12, 0.08, { ft: 'highpass', f: 4500, am: 60, amd: 0.6 }); },
+    shotWeb(S, t) { T(S, t, 1700, 0.09, 'sine', 0.08, { to: 420 }); Nz(S, t, 0.06, 0.05, { ft: 'highpass', f: 5000 }); },
+    spawn(S, t) { T(S, t, 280, 0.07, 'sine', 0.09, { to: 900 }); Nz(S, t, 0.03, 0.06, { ft: 'highpass', f: 3000 }); }
+  };
+  // tempo mínimo entre repetições (s) e se abaixa a música
+  const CD = { hit: 0.045, crit: 0.06, coin: 0.035, xp: 0.03, bark: 0.05, hover: 0.06, click: 0.03, killPoeira: 0.04, killRoomba: 0.05, killMeia: 0.05, killChinelo: 0.05, killSecador: 0.07, killGato: 0.08, spawn: 0.08, shotPelo: 0.06, shotChinelo: 0.06, shotStatic: 0.06, shotWeb: 0.06 };
+  const DUCK = { bossSlam: [0.45, 0.35], bossStun: [0.3, 0.3], bossPhase2: [0.5, 0.7], bossDeath: [0.6, 1.2], bossIntro: [0.4, 1.0], victory: [0.6, 1.5], defeat: [0.6, 1.2], fury: [0.35, 0.6], evo: [0.4, 0.8], levelUp: [0.3, 0.5] };
+  const last = {};
+
+  function play(a, name, o) {
+    o = o || {}; const fn = SND[name]; if (!fn || !a || !a.ctx || !a.sfxGain || !a.noiseBuffer) return false;
+    const c = a.ctx, now = c.currentTime;
+    if (CD[name] && last[name] !== undefined && now >= last[name] && now - last[name] < CD[name]) return false;
+    last[name] = now;
+    const bus = c.createGain(); bus.gain.value = o.vol === undefined ? 1 : o.vol;
+    let dest = a.sfxGain;
+    if (o.pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = clamp(o.pan, -0.9, 0.9); p.connect(a.sfxGain); dest = p; }
+    bus.connect(dest);
+    fn({ ctx: c, out: bus, nb: a.noiseBuffer }, now + 0.005, o);
+    const dk = DUCK[name];
+    if (dk && a.musicGain && !o.noDuck) {
+      const g = a.musicGain.gain, cur = g.value;
+      g.cancelScheduledValues(now); g.setValueAtTime(cur, now); g.setTargetAtTime(cur * (1 - dk[0]), now, 0.02); g.setTargetAtTime(cur, now + dk[1], 0.18);
+    }
+    setTimeout(() => { try { bus.disconnect(); } catch (e) { } }, 4500);
+    return true;
+  }
+  g.SfxFX = { play, SND, names: Object.keys(SND) };
+})(window);
+
+const G=[["Simba", [["bark", "Latido", "Ao atirar (o automático usa a versão suave)", "playBark(false)"], ["barkCharged", "Latido carregado", "Latido forte segurando o clique", "playBark(true)"], ["dash", "Dash", "Ao esquivar", "playDash()"], ["dodge", "Esquiva perfeita", "Dash no último instante", "playPerfectDodge()"], ["hurt", "Simba machucado", "Ao levar dano (agora um ganido, não um chiado)", "playHurt()"], ["fury", "Fúria 1,2 kg", "Ao ativar a Fúria", "playFury()"], ["furyEnd", "Fim da Fúria", "Quando a Fúria acaba", null]]], ["Combate", [["hit", "Acerto", "Cada tiro que acerta", "playHit(false)"], ["crit", "Acerto crítico", "Dano crítico", "playHit(true)"], ["killPoeira", "Morte: Poeira", "Bolinha de poeira some em fumaça", null], ["killRoomba", "Morte: Roomba", "Robô desliga descendo o tom", null], ["killMeia", "Morte: Meia Suja", "Chiado de meia", null], ["killChinelo", "Morte: Chinelo", "Chinelada seca", null], ["killSecador", "Morte: Ventilador", "Vento que se apaga", null], ["killGato", "Morte: Gato Persa", "Miado curto", null], ["propBreak", "Quebrar objeto", "Vaso/almofada do cenário", "playPropBreak()"]]], ["Coletáveis", [["coin", "Petisco", "Pegar moeda (o tom sobe no combo)", "playCoin(5)"], ["xp", "Diamante de XP", "Pegar XP (sobe no combo)", null], ["chest", "Baú", "Abrir baú de chefe", null]]], ["Progressão e menus", [["levelUp", "Subir de nível", "Escolha de carta", "playLevelUp()"], ["evo", "Evolução", "Arma evoluída", "playEvo()"], ["buy", "Compra", "Comprar na loja", "playBuy()"], ["error", "Sem petiscos", "Tentar comprar sem dinheiro", null], ["click", "Clique", "Qualquer botão", null], ["hover", "Passar o mouse", "Botões e cartas", null], ["tab", "Trocar aba", "Abas da loja", null], ["equip", "Equipar", "Equipar item", null], ["achievement", "Conquista", "Conquista desbloqueada", null]]], ["Ondas", [["waveStart", "Início de onda", "Banner da onda", null], ["waveClear", "Onda limpa", "Bônus de petiscos", null], ["victory", "Vitória", "Derrotar a Aranha do Canto", null], ["defeat", "Derrota", "Simba cai", null]]], ["Chefes", [["bossIntro", "Chefe chegando", "Faixa de aviso do chefe", "playBossWarning()"], ["bossTele", "Aviso do golpe forte", "Dura o mesmo tempo do aviso vermelho (aperta no fim)", "playBossWarning()"], ["bossSlam", "Pancada (Chinelada / Aranha)", "Queda no alvo", null], ["bossSweep", "Varrida (Dona Cleide)", "Vassoura em leque", null], ["bossRoll", "Rolada (Bolotão / Roomba / Gato)", "Investida em linha", null], ["bossBeam", "Raio (Tevê de Tubo)", "Estática em linha", null], ["bossStun", "ABERTURA (atordoado)", "Chefe errou o golpe: hora de bater", null], ["bossPhase2", "Fase 2", "Chefe enfurece", null], ["bossDeath", "Chefe derrotado", "Explosão e chuva de brilhos", null], ["shotPelo", "Tiro: pelo", "Dona Cleide / Meia", null], ["shotChinelo", "Tiro: chinelo", "Chinelada", null], ["shotStatic", "Tiro: estática", "Tevê de Tubo", null], ["shotWeb", "Tiro: teia", "Aranha do Canto", null], ["spawn", "Capanga aparece", "Chefe chama inimigos", null]]]];
+let eng=null;function E(){if(!eng){eng=new AudioEngine({data:{equippedTrack:'valquiria',settings:{muted:false,masterVol:1,musicVol:0,sfxVol:1}}});eng.ensureContext();eng.musicGain.gain.value=0.3}
+ eng.masterGain.gain.value=+document.getElementById('vol').value;return eng}
+document.getElementById('vol').oninput=()=>{if(eng)eng.masterGain.gain.value=+document.getElementById('vol').value};
+const root=document.getElementById('root');
+G.forEach(([t,items])=>{const h=document.createElement('h2');h.textContent=t;root.appendChild(h);const g=document.createElement('div');g.className='grid';
+ items.forEach(([id,name,when,old])=>{const c=document.createElement('div');c.className='c';c.innerHTML='<b>'+name+'</b><small>'+when+'</small>';
+  const bo=document.createElement('button');if(old){bo.className='o';bo.textContent='▶ Atual';bo.onclick=()=>{const e=E();try{const a=old;const f=a.replace(/\(.*\)/,'');e.lastHitSfxTime=0;e.lastCoinSfxTime=0;if(a.indexOf('(')>0){new Function('e','e.'+a)(e)}}catch(x){}}}else{bo.className='x';bo.textContent='sem som hoje'}
+  const bn=document.createElement('button');bn.className='n';bn.textContent='▶ Novo';bn.onclick=()=>{const e=E();SfxFX.play(e,id,{dur:1.0,combo:6,big:id==='hit'&&false})};
+  c.appendChild(bo);c.appendChild(bn);g.appendChild(c)});root.appendChild(g)});
+function seq(list){const e=E();list.forEach(([ms,n,o])=>setTimeout(()=>SfxFX.play(e,n,Object.assign({noDuck:false},o||{})),ms))}
+document.getElementById('d1').onclick=()=>seq([[0,'waveStart'],[900,'bossIntro'],[2900,'shotWeb',{pan:-.3}],[3300,'hit'],[3500,'bark',{soft:1}],[3700,'hit'],[4000,'bossTele',{dur:1.1}],[5200,'bossSlam'],[5500,'bossStun'],[5900,'bark'],[6000,'hit'],[6150,'crit'],[6300,'hit'],[6450,'crit'],[6600,'hit'],[7300,'bossPhase2'],[8300,'bossTele',{dur:.9}],[9300,'bossBeam'],[9600,'dodge'],[10200,'bossDeath'],[12500,'chest'],[13200,'victory']]);
+document.getElementById('d2').onclick=()=>{const names=['hit','hit','hit','bark','killPoeira','killMeia','killRoomba','killChinelo','killSecador','coin','xp','xp','coin','propBreak','crit','killGato','hurt','dash'];const L=[];let t=0;for(let i=0;i<60;i++){t+=60+Math.random()*130;const n=names[Math.floor(Math.random()*names.length)];L.push([t,n,{combo:i%12,pan:(Math.random()-.5)*1.2,soft:n==='bark'}])}L.push([t+300,'levelUp']);seq(L)};
+document.getElementById('d3').onclick=()=>seq([[0,'hover'],[200,'hover'],[450,'click'],[800,'tab'],[1200,'equip'],[1700,'error'],[2200,'buy'],[3000,'achievement']]);
+</script></body></html>
