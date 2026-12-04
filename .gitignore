@@ -1,0 +1,13 @@
+# Evidências visuais geradas por testes (regeneráveis, ~70 MB). Mantidas fora do git.
+archive/screenshots/
+*.png
+*.jpg
+# Python / navegador
+__pycache__/
+*.pyc
+# Saídas locais de testes (a evidência oficial fica em results/v221/)
+results/local/
+results/*.html
+# Temporários
+*.tmp
+.DS_Store
