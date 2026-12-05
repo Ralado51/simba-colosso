@@ -1,0 +1,116 @@
+{
+ "file": "/home/claude/colosso/simba_colosso_v22.html",
+ "results": [
+  {
+   "test": "1.1 vitória inicia a cena (vs ativo, body.vscene, tela final ainda oculta)",
+   "pass": true,
+   "info": "{'vs': True, 'scene': True, 'cvHidden': True, 'endVisible': False, 'state': 'VICTORY', 'calls': 0, 'wins': 1, 'hud': '1'}"
+  },
+  {
+   "test": "1.2 canvas da cena visível e HUD escondido durante a cena",
+   "pass": true,
+   "info": "{'vs': True, 'scene': True, 'cvHidden': False, 'endVisible': False, 'state': 'VICTORY', 'calls': 0, 'wins': 1, 'hud': '0'}"
+  },
+  {
+   "test": "1.3 cena termina sozinha em 8–13 s",
+   "pass": true,
+   "info": "8.076257944107056"
+  },
+  {
+   "test": "1.4 ao terminar: tela final visível, onRunEnd 1x, cena limpa",
+   "pass": true,
+   "info": "{'vs': False, 'scene': False, 'cvHidden': True, 'endVisible': True, 'state': 'VICTORY', 'calls': 1, 'wins': 1, 'hud': '1'}"
+  },
+  {
+   "test": "1.5 vitória contabilizada uma única vez",
+   "pass": true,
+   "info": "1"
+  },
+  {
+   "test": "1.6 nenhuma segunda chamada de fim de partida depois da cena",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "test": "1.7 \"Continuar\" volta a PLAYING no modo infinito com HUD visível",
+   "pass": true,
+   "info": "{'st': 'PLAYING', 'endless': True, 'vs': False, 'scene': False, 'hud': '1'}"
+  },
+  {
+   "test": "2.1 toque antes de 0,6 s da cena é ignorado",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "test": "2.2 clique no meio da cena encerra mais cedo que o normal",
+   "pass": true,
+   "info": "total=2.8s"
+  },
+  {
+   "test": "2.3 após pular: tela final 1x, sem resíduos da cena",
+   "pass": true,
+   "info": "{'vs': False, 'scene': False, 'cvHidden': True, 'endVisible': True, 'state': 'VICTORY', 'calls': 1, 'wins': 1, 'hud': '1'}"
+  },
+  {
+   "test": "3.1 tecla repetida pula a cena sem duplicar o fim da partida",
+   "pass": true,
+   "info": "{'vs': False, 'scene': False, 'cvHidden': True, 'endVisible': True, 'state': 'VICTORY', 'calls': 1, 'wins': 1, 'hud': '1'}"
+  },
+  {
+   "test": "4.1 redimensionar durante a cena reajusta o canvas",
+   "pass": true,
+   "info": "{'w': 390, 'h': 844, 'cw': 390, 'ch': 844}"
+  },
+  {
+   "test": "4.2 cena termina normalmente após redimensionar",
+   "pass": true,
+   "info": "{'vs': False, 'scene': False, 'cvHidden': True, 'endVisible': True, 'state': 'VICTORY', 'calls': 1, 'wins': 1, 'hud': '1'}"
+  },
+  {
+   "test": "5.1 toque na tela pula a cena (mobile)",
+   "pass": true,
+   "info": "{'vs': False, 'scene': False, 'cvHidden': True, 'endVisible': True, 'state': 'VICTORY', 'calls': 1, 'wins': 1, 'hud': '1'}"
+  },
+  {
+   "test": "6.1 segunda chamada durante a cena não abre outra (chama done na hora)",
+   "pass": true,
+   "info": "{'n': 1, 'vsStill': True}"
+  },
+  {
+   "test": "6.2 a cena original ainda conclui e fecha 1x",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "test": "7.1 com \"Cena da Vitória\" desligada vai direto para a tela final",
+   "pass": true,
+   "info": "{'vs': False, 'scene': False, 'cvHidden': True, 'endVisible': True, 'state': 'VICTORY', 'calls': 1, 'wins': 1, 'hud': '1'}"
+  },
+  {
+   "test": "8.1 \"Jogar de novo\" após a cena volta a PLAYING sem resíduos",
+   "pass": true,
+   "info": "{'st': 'PLAYING', 'vs': False, 'scene': False, 'end': False}"
+  },
+  {
+   "test": "8.2 a segunda vitória dispara a cena de novo",
+   "pass": true,
+   "info": "{'vs': True, 'scene': True, 'cvHidden': True, 'endVisible': False, 'state': 'VICTORY', 'calls': 1, 'wins': 2, 'hud': '0.0752574'}"
+  },
+  {
+   "test": "8.3 segunda cena conclui, 2 vitórias contadas, 2 fins de partida",
+   "pass": true,
+   "info": "{'vs': False, 'scene': False, 'cvHidden': True, 'endVisible': True, 'state': 'VICTORY', 'calls': 2, 'wins': 2, 'hud': '1'}"
+  },
+  {
+   "test": "9.1 (achado) reinício forçado com a cena ativa: a cena limpa o estado",
+   "pass": true,
+   "info": "{'durante': {'st': 'PLAYING', 'vs': True, 'scene': True}, 'depois': {'st': 'LEVELUP', 'end': True, 'vs': False, 'scene': False, 'calls': 1}}"
+  },
+  {
+   "test": "9.2 (achado) reinício forçado NÃO deveria abrir a tela final sobre a nova partida",
+   "pass": true,
+   "info": "{'depois': {'st': 'LEVELUP', 'end': True, 'vs': False, 'scene': False, 'calls': 1}}"
+  }
+ ],
+ "errors": []
+}

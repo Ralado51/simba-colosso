@@ -1,0 +1,181 @@
+{
+ "file": "/home/claude/colosso/simba_colosso_v221.html",
+ "results": [
+  {
+   "test": "migracao: moedas/itens/upgrades preservados",
+   "pass": true,
+   "info": "777"
+  },
+  {
+   "test": "migracao: campos novos criados",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "test": "menu inicial visivel",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "test": "loja abre",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "test": "loja aba chars renderiza",
+   "pass": true,
+   "info": "5"
+  },
+  {
+   "test": "loja aba arenas renderiza",
+   "pass": true,
+   "info": "4"
+  },
+  {
+   "test": "loja aba cosmetics renderiza",
+   "pass": true,
+   "info": "6"
+  },
+  {
+   "test": "loja aba tracks renderiza",
+   "pass": true,
+   "info": "5"
+  },
+  {
+   "test": "loja aba upgrades renderiza",
+   "pass": true,
+   "info": "8"
+  },
+  {
+   "test": "loja aba achievements renderiza",
+   "pass": true,
+   "info": "59"
+  },
+  {
+   "test": "loja: itens raros mostram meta/progresso",
+   "pass": true,
+   "info": "2"
+  },
+  {
+   "test": "compra de upgrade debita moedas",
+   "pass": true,
+   "info": "777->437"
+  },
+  {
+   "test": "item trancado nao tem botao de compra",
+   "pass": true,
+   "info": "[{'n': 'Simba Cl\u00e1ssico', 'lock': False, 'dis': 1}, {'n': 'Simba Ciborgue', 'lock': False, 'dis': 0}, {'n': 'Simba Imperador', 'lock': False, 'dis': 1}, {'n': 'Simba Ninja Sombra Branca', 'lock': True,"
+  },
+  {
+   "test": "compra e selecao de personagem",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "test": "salvamento/carregamento apos reload",
+   "pass": true,
+   "info": "99199"
+  },
+  {
+   "test": "partida inicia (PLAYING)",
+   "pass": true,
+   "info": "PLAYING"
+  },
+  {
+   "test": "controles desktop (WASD move)",
+   "pass": true,
+   "info": "1100->1353"
+  },
+  {
+   "test": "dash por teclado (ou cooldown)",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "test": "pausa abre",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "test": "configuracoes persistem",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "test": "retomar apos pausa",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "test": "level-up abre selecao de cartas",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "test": "escolher carta aplica e volta ao jogo",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "test": "carta de evolucao aparece",
+   "pass": true,
+   "info": "0"
+  },
+  {
+   "test": "evolucao aplicada e registrada",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "test": "derrota mostra tela final com pagamento e causa",
+   "pass": true,
+   "info": "Derrotado por: Poeirinha \u2022 maior fonte de dano: Poeirinha (95%)"
+  },
+  {
+   "test": "reinicio apos derrota",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "test": "vitoria (onda 9) mostra tela final",
+   "pass": true,
+   "info": "VICTORY"
+  },
+  {
+   "test": "vitoria registra wins e meta Sem Arranhao",
+   "pass": true,
+   "info": "wins=1 nohit=['aranha']"
+  },
+  {
+   "test": "pagamento da partida creditado",
+   "pass": true,
+   "info": "219"
+  },
+  {
+   "test": "modo infinito continua",
+   "pass": true,
+   "info": ""
+  },
+  {
+   "test": "metricas locais gravadas (sem dados pessoais)",
+   "pass": true,
+   "info": "2"
+  },
+  {
+   "test": "conquistas listadas (inclui metas novas)",
+   "pass": true,
+   "info": "22"
+  },
+  {
+   "test": "controles mobile (joystick move)",
+   "pass": true,
+   "info": "1100->1361"
+  },
+  {
+   "test": "sem erros JavaScript na sessao",
+   "pass": true,
+   "info": "[]"
+  }
+ ],
+ "errors": []
+}

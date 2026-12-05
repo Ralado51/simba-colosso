@@ -1,0 +1,169 @@
+still       seed=1000 GAMEOVER dur=   8.6s wave=1 kills=19 minHp=0 dmg=110 coins=16 real=0.1s
+still       seed=1001 GAMEOVER dur=   8.5s wave=1 kills=16 minHp=0 dmg=100 coins=16 real=0.1s
+still       seed=1002 GAMEOVER dur=   9.3s wave=1 kills=19 minHp=0 dmg=110 coins=14 real=0.2s
+still       seed=1003 GAMEOVER dur=  12.1s wave=1 kills=32 minHp=0 dmg=110 coins=19 real=0.2s
+still       seed=1004 GAMEOVER dur=   9.6s wave=1 kills=25 minHp=0 dmg=110 coins=18 real=0.2s
+still       seed=1005 GAMEOVER dur=   9.8s wave=1 kills=24 minHp=0 dmg=110 coins=14 real=0.2s
+still       seed=1006 GAMEOVER dur=   9.8s wave=1 kills=19 minHp=0 dmg=110 coins=16 real=0.2s
+still       seed=1007 GAMEOVER dur=   8.6s wave=1 kills=18 minHp=0 dmg=110 coins=18 real=0.3s
+still       seed=1008 GAMEOVER dur=   8.5s wave=1 kills=16 minHp=0 dmg=100 coins=14 real=0.3s
+still       seed=1009 GAMEOVER dur=   9.2s wave=1 kills=20 minHp=0 dmg=110 coins=16 real=0.9s
+still       seed=1010 GAMEOVER dur=   8.9s wave=1 kills=18 minHp=0 dmg=110 coins=16 real=0.5s
+still       seed=1011 GAMEOVER dur=  10.4s wave=1 kills=22 minHp=0 dmg=110 coins=18 real=0.7s
+still       seed=1012 GAMEOVER dur=   9.1s wave=1 kills=21 minHp=0 dmg=110 coins=16 real=0.4s
+still       seed=1013 GAMEOVER dur=   9.2s wave=1 kills=18 minHp=0 dmg=110 coins=14 real=0.6s
+still       seed=1014 GAMEOVER dur=  10.2s wave=1 kills=22 minHp=0 dmg=110 coins=20 real=0.1s
+still       seed=1015 GAMEOVER dur=   8.3s wave=1 kills=14 minHp=0 dmg=100 coins=16 real=0.7s
+still       seed=1016 GAMEOVER dur=  10.0s wave=1 kills=21 minHp=0 dmg=110 coins=20 real=0.5s
+still       seed=1017 GAMEOVER dur=   8.8s wave=1 kills=18 minHp=0 dmg=110 coins=18 real=0.3s
+still       seed=1018 GAMEOVER dur=   9.6s wave=1 kills=22 minHp=0 dmg=110 coins=14 real=0.3s
+still       seed=1019 GAMEOVER dur=   9.3s wave=1 kills=20 minHp=0 dmg=110 coins=16 real=0.9s
+still       seed=1020 GAMEOVER dur=   8.6s wave=1 kills=17 minHp=0 dmg=100 coins=16 real=0.3s
+still       seed=1021 GAMEOVER dur=   9.8s wave=1 kills=25 minHp=0 dmg=110 coins=16 real=0.6s
+still       seed=1022 GAMEOVER dur=   9.0s wave=1 kills=20 minHp=0 dmg=110 coins=18 real=0.4s
+still       seed=1023 GAMEOVER dur=   9.4s wave=1 kills=22 minHp=0 dmg=110 coins=14 real=0.3s
+still       seed=1024 GAMEOVER dur=   8.4s wave=1 kills=19 minHp=0 dmg=100 coins=18 real=0.5s
+still       seed=1025 GAMEOVER dur=   9.3s wave=1 kills=24 minHp=0 dmg=110 coins=16 real=0.3s
+still       seed=1026 GAMEOVER dur=   9.9s wave=1 kills=22 minHp=0 dmg=110 coins=20 real=0.4s
+still       seed=1027 GAMEOVER dur=   9.8s wave=1 kills=22 minHp=0 dmg=110 coins=18 real=0.3s
+still       seed=1028 GAMEOVER dur=   8.5s wave=1 kills=15 minHp=0 dmg=100 coins=14 real=0.4s
+still       seed=1029 GAMEOVER dur=   9.8s wave=1 kills=25 minHp=0 dmg=110 coins=14 real=0.4s
+circular    seed=1000 GAMEOVER dur=  65.8s wave=2 kills=122 minHp=0 dmg=198 coins=198 real=1.9s
+circular    seed=1001 GAMEOVER dur=  14.6s wave=1 kills=32 minHp=0 dmg=110 coins=33 real=0.8s
+circular    seed=1002 GAMEOVER dur= 432.0s wave=9 kills=2352 minHp=0 dmg=2054 coins=6059 real=50.7s
+circular    seed=1003 GAMEOVER dur= 174.9s wave=4 kills=407 minHp=0 dmg=660 coins=1104 real=19.0s
+circular    seed=1004 GAMEOVER dur=  53.6s wave=1 kills=93 minHp=0 dmg=158 coins=55 real=6.9s
+circular    seed=1005 GAMEOVER dur=  24.9s wave=1 kills=61 minHp=0 dmg=120 coins=41 real=3.1s
+circular    seed=1006 VICTORY  dur= 460.6s wave=9 kills=2630 minHp=0.1 dmg=2176 coins=7618 real=30.6s
+circular    seed=1007 GAMEOVER dur=  24.2s wave=1 kills=61 minHp=0 dmg=120 coins=41 real=10.7s
+circular    seed=1008 GAMEOVER dur=  63.1s wave=2 kills=110 minHp=0 dmg=184 coins=156 real=0.7s
+circular    seed=1009 GAMEOVER dur=  59.5s wave=2 kills=93 minHp=0 dmg=186 coins=154 real=0.9s
+circular    seed=1010 GAMEOVER dur=  48.8s wave=1 kills=85 minHp=0 dmg=242 coins=114 real=0.8s
+circular    seed=1011 GAMEOVER dur=  63.1s wave=2 kills=113 minHp=0 dmg=136 coins=132 real=1.5s
+circular    seed=1012 GAMEOVER dur=  65.5s wave=2 kills=121 minHp=0 dmg=236 coins=255 real=1.4s
+circular    seed=1013 VICTORY  dur= 501.8s wave=9 kills=2392 minHp=0.12 dmg=2243 coins=7000 real=22.3s
+circular    seed=1014 GAMEOVER dur= 397.3s wave=8 kills=1561 minHp=0 dmg=1902 coins=4510 real=29.5s
+circular    seed=1015 GAMEOVER dur=  18.4s wave=1 kills=43 minHp=0 dmg=120 coins=26 real=9.1s
+circular    seed=1016 GAMEOVER dur= 324.1s wave=6 kills=1313 minHp=0 dmg=1246 coins=4020 real=9.3s
+circular    seed=1017 GAMEOVER dur=  75.0s wave=2 kills=175 minHp=0 dmg=210 coins=274 real=1.4s
+circular    seed=1018 GAMEOVER dur=  38.2s wave=1 kills=89 minHp=0 dmg=120 coins=93 real=0.7s
+circular    seed=1019 GAMEOVER dur= 112.8s wave=3 kills=257 minHp=0 dmg=421 coins=550 real=2.2s
+circular    seed=1020 GAMEOVER dur=  22.8s wave=1 kills=56 minHp=0 dmg=120 coins=40 real=0.5s
+circular    seed=1021 GAMEOVER dur=  23.3s wave=1 kills=62 minHp=0 dmg=120 coins=63 real=0.8s
+circular    seed=1022 GAMEOVER dur=  46.3s wave=1 kills=88 minHp=0 dmg=130 coins=85 real=0.9s
+circular    seed=1023 GAMEOVER dur= 286.8s wave=6 kills=999 minHp=0 dmg=1147 coins=2764 real=10.9s
+circular    seed=1024 GAMEOVER dur=  61.4s wave=1 kills=105 minHp=0 dmg=192 coins=77 real=0.9s
+circular    seed=1025 VICTORY  dur= 469.1s wave=9 kills=2761 minHp=0.02 dmg=2266 coins=8179 real=27.4s
+circular    seed=1026 GAMEOVER dur=  54.5s wave=1 kills=103 minHp=0 dmg=156 coins=96 real=9.2s
+circular    seed=1027 GAMEOVER dur=  23.8s wave=1 kills=57 minHp=0 dmg=122 coins=31 real=0.4s
+circular    seed=1028 GAMEOVER dur= 448.5s wave=9 kills=2096 minHp=0 dmg=2054 coins=5510 real=22.9s
+circular    seed=1029 GAMEOVER dur=  61.4s wave=1 kills=108 minHp=0 dmg=158 coins=95 real=3.0s
+random      seed=1000 GAMEOVER dur= 127.5s wave=3 kills=410 minHp=0 dmg=594 coins=1154 real=2.6s
+random      seed=1001 GAMEOVER dur=  54.3s wave=2 kills=113 minHp=0 dmg=184 coins=166 real=0.7s
+random      seed=1002 GAMEOVER dur=  63.9s wave=2 kills=152 minHp=0 dmg=228 coins=215 real=1.1s
+random      seed=1003 GAMEOVER dur=  46.8s wave=1 kills=90 minHp=0 dmg=186 coins=76 real=0.7s
+random      seed=1004 GAMEOVER dur= 164.1s wave=3 kills=391 minHp=0 dmg=578 coins=1227 real=5.3s
+random      seed=1005 GAMEOVER dur= 157.6s wave=3 kills=416 minHp=0 dmg=502 coins=1103 real=3.2s
+random      seed=1006 GAMEOVER dur=  39.4s wave=1 kills=86 minHp=0 dmg=148 coins=58 real=1.3s
+random      seed=1007 GAMEOVER dur= 136.9s wave=3 kills=398 minHp=0 dmg=567 coins=1021 real=3.3s
+random      seed=1008 GAMEOVER dur=  37.6s wave=1 kills=81 minHp=0 dmg=160 coins=80 real=0.9s
+random      seed=1009 GAMEOVER dur=  53.2s wave=1 kills=97 minHp=0 dmg=158 coins=119 real=1.0s
+random      seed=1010 GAMEOVER dur=  52.6s wave=2 kills=101 minHp=0 dmg=158 coins=131 real=1.0s
+random      seed=1011 GAMEOVER dur=  38.8s wave=1 kills=89 minHp=0 dmg=158 coins=105 real=0.4s
+random      seed=1012 GAMEOVER dur=  40.7s wave=1 kills=95 minHp=0 dmg=144 coins=85 real=0.5s
+random      seed=1013 GAMEOVER dur= 426.4s wave=8 kills=2237 minHp=0 dmg=1510 coins=5877 real=20.2s
+random      seed=1014 GAMEOVER dur=  39.3s wave=1 kills=76 minHp=0 dmg=158 coins=74 real=3.0s
+random      seed=1015 GAMEOVER dur=  52.0s wave=2 kills=100 minHp=0 dmg=148 coins=145 real=0.7s
+random      seed=1016 GAMEOVER dur=  29.4s wave=1 kills=60 minHp=0 dmg=120 coins=87 real=1.0s
+random      seed=1017 GAMEOVER dur=  68.0s wave=2 kills=142 minHp=0 dmg=160 coins=201 real=1.1s
+random      seed=1018 GAMEOVER dur= 216.8s wave=5 kills=662 minHp=0 dmg=661 coins=1691 real=9.1s
+random      seed=1019 GAMEOVER dur=  43.4s wave=1 kills=82 minHp=0 dmg=130 coins=80 real=0.8s
+random      seed=1020 GAMEOVER dur= 150.1s wave=3 kills=362 minHp=0 dmg=381 coins=917 real=4.0s
+random      seed=1021 GAMEOVER dur=  54.4s wave=2 kills=121 minHp=0 dmg=186 coins=215 real=1.0s
+random      seed=1022 GAMEOVER dur= 112.3s wave=3 kills=278 minHp=0 dmg=426 coins=604 real=2.1s
+random      seed=1023 GAMEOVER dur= 201.5s wave=4 kills=631 minHp=0 dmg=911 coins=1706 real=3.4s
+random      seed=1024 GAMEOVER dur=  38.4s wave=1 kills=82 minHp=0 dmg=160 coins=76 real=2.5s
+random      seed=1025 GAMEOVER dur=  99.5s wave=2 kills=238 minHp=0 dmg=312 coins=719 real=2.2s
+random      seed=1026 GAMEOVER dur=  74.4s wave=2 kills=168 minHp=0 dmg=198 coins=260 real=1.0s
+random      seed=1027 GAMEOVER dur=  97.8s wave=2 kills=230 minHp=0 dmg=178 coins=457 real=2.0s
+random      seed=1028 GAMEOVER dur=  62.8s wave=2 kills=142 minHp=0 dmg=182 coins=181 real=0.7s
+random      seed=1029 GAMEOVER dur=  49.8s wave=1 kills=96 minHp=0 dmg=148 coins=65 real=1.0s
+beginner    seed=1000 GAMEOVER dur= 233.1s wave=4 kills=812 minHp=0 dmg=417 coins=1879 real=7.2s
+beginner    seed=1001 GAMEOVER dur= 451.3s wave=9 kills=3054 minHp=0 dmg=828 coins=8057 real=24.7s
+beginner    seed=1002 GAMEOVER dur= 272.3s wave=6 kills=1100 minHp=0 dmg=748 coins=3037 real=19.1s
+beginner    seed=1003 GAMEOVER dur=  37.8s wave=1 kills=80 minHp=0 dmg=148 coins=58 real=1.6s
+beginner    seed=1004 GAMEOVER dur=  44.0s wave=1 kills=105 minHp=0 dmg=120 coins=68 real=0.5s
+beginner    seed=1005 GAMEOVER dur= 309.1s wave=6 kills=1547 minHp=0 dmg=646 coins=4333 real=11.2s
+beginner    seed=1006 GAMEOVER dur= 212.1s wave=4 kills=825 minHp=0 dmg=408 coins=2241 real=4.5s
+beginner    seed=1007 GAMEOVER dur= 295.1s wave=6 kills=1558 minHp=0 dmg=678 coins=3653 real=11.2s
+beginner    seed=1008 GAMEOVER dur= 506.0s wave=9 kills=2989 minHp=0 dmg=1159 coins=8399 real=34.1s
+beginner    seed=1009 GAMEOVER dur= 444.7s wave=9 kills=3058 minHp=0 dmg=883 coins=8542 real=27.1s
+beginner    seed=1010 GAMEOVER dur= 179.7s wave=4 kills=796 minHp=0 dmg=552 coins=2560 real=13.0s
+beginner    seed=1011 GAMEOVER dur= 464.1s wave=9 kills=2960 minHp=0 dmg=1084 coins=7947 real=21.0s
+beginner    seed=1012 GAMEOVER dur=  41.7s wave=1 kills=101 minHp=0 dmg=148 coins=77 real=5.4s
+beginner    seed=1013 GAMEOVER dur= 174.0s wave=3 kills=562 minHp=0 dmg=353 coins=1498 real=4.5s
+beginner    seed=1014 GAMEOVER dur=  44.3s wave=1 kills=103 minHp=0 dmg=100 coins=82 real=0.3s
+beginner    seed=1015 GAMEOVER dur= 148.1s wave=3 kills=502 minHp=0 dmg=323 coins=1254 real=4.1s
+beginner    seed=1016 GAMEOVER dur= 442.3s wave=9 kills=3026 minHp=0 dmg=1105 coins=8639 real=28.0s
+beginner    seed=1017 GAMEOVER dur=  53.4s wave=1 kills=114 minHp=0 dmg=112 coins=102 real=24.8s
+beginner    seed=1018 GAMEOVER dur= 123.0s wave=3 kills=522 minHp=0 dmg=272 coins=1516 real=3.0s
+beginner    seed=1019 GAMEOVER dur= 400.7s wave=7 kills=2097 minHp=0 dmg=730 coins=5433 real=27.5s
+beginner    seed=1020 GAMEOVER dur= 213.9s wave=4 kills=764 minHp=0 dmg=399 coins=1789 real=20.8s
+beginner    seed=1021 GAMEOVER dur= 224.0s wave=4 kills=771 minHp=0 dmg=497 coins=2133 real=3.1s
+beginner    seed=1022 GAMEOVER dur= 144.7s wave=3 kills=488 minHp=0 dmg=333 coins=1283 real=3.0s
+beginner    seed=1023 GAMEOVER dur=  55.8s wave=2 kills=122 minHp=0 dmg=122 coins=172 real=1.3s
+beginner    seed=1024 GAMEOVER dur= 397.1s wave=7 kills=2100 minHp=0 dmg=745 coins=5419 real=9.4s
+beginner    seed=1025 GAMEOVER dur= 462.2s wave=9 kills=3084 minHp=0 dmg=886 coins=8232 real=13.2s
+beginner    seed=1026 GAMEOVER dur= 336.3s wave=6 kills=1472 minHp=0 dmg=740 coins=3741 real=8.1s
+beginner    seed=1027 GAMEOVER dur= 237.4s wave=6 kills=1064 minHp=0 dmg=756 coins=2911 real=5.2s
+beginner    seed=1028 GAMEOVER dur= 351.4s wave=6 kills=1672 minHp=0 dmg=720 coins=4334 real=7.2s
+beginner    seed=1029 GAMEOVER dur= 345.2s wave=6 kills=1488 minHp=0 dmg=859 coins=3496 real=7.8s
+defensive   seed=1000 GAMEOVER dur= 306.6s wave=7 kills=1762 minHp=0 dmg=810 coins=3925 real=9.6s
+defensive   seed=1001 GAMEOVER dur= 424.2s wave=9 kills=2972 minHp=0 dmg=1517 coins=7703 real=27.2s
+defensive   seed=1002 GAMEOVER dur= 445.0s wave=9 kills=2874 minHp=0 dmg=1870 coins=8161 real=34.2s
+defensive   seed=1003 GAMEOVER dur= 448.4s wave=9 kills=3034 minHp=0 dmg=1323 coins=8204 real=45.9s
+defensive   seed=1004 GAMEOVER dur= 202.8s wave=5 kills=771 minHp=0 dmg=563 coins=2145 real=13.2s
+defensive   seed=1005 GAMEOVER dur= 357.8s wave=8 kills=2075 minHp=0 dmg=1286 coins=5283 real=19.5s
+defensive   seed=1006 GAMEOVER dur= 293.5s wave=6 kills=1308 minHp=0 dmg=1056 coins=3643 real=22.7s
+defensive   seed=1007 GAMEOVER dur= 414.8s wave=9 kills=2438 minHp=0 dmg=1621 coins=6285 real=41.6s
+defensive   seed=1008 GAMEOVER dur= 225.2s wave=5 kills=901 minHp=0 dmg=780 coins=2255 real=17.7s
+defensive   seed=1009 VICTORY  dur= 439.9s wave=9 kills=2993 minHp=0.39 dmg=1412 coins=8787 real=21.9s
+defensive   seed=1010 GAMEOVER dur= 461.3s wave=9 kills=2919 minHp=0 dmg=1598 coins=7557 real=54.1s
+defensive   seed=1011 GAMEOVER dur= 429.0s wave=9 kills=2994 minHp=0 dmg=1258 coins=7786 real=33.0s
+defensive   seed=1012 GAMEOVER dur= 186.7s wave=4 kills=746 minHp=0 dmg=738 coins=2079 real=22.4s
+defensive   seed=1013 GAMEOVER dur= 186.5s wave=4 kills=803 minHp=0 dmg=551 coins=2204 real=9.5s
+defensive   seed=1014 GAMEOVER dur= 210.4s wave=5 kills=877 minHp=0 dmg=756 coins=2140 real=13.0s
+defensive   seed=1015 GAMEOVER dur= 266.3s wave=6 kills=1274 minHp=0 dmg=906 coins=2815 real=17.2s
+defensive   seed=1016 VICTORY  dur= 428.3s wave=9 kills=3021 minHp=0.17 dmg=1399 coins=8469 real=15.1s
+defensive   seed=1017 GAMEOVER dur= 437.6s wave=9 kills=2922 minHp=0 dmg=1413 coins=7988 real=22.2s
+defensive   seed=1018 VICTORY  dur= 450.0s wave=9 kills=3002 minHp=0.13 dmg=1382 coins=8616 real=14.9s
+defensive   seed=1019 VICTORY  dur= 449.7s wave=9 kills=2954 minHp=0.21 dmg=1199 coins=8316 real=11.5s
+Traceback (most recent call last):
+  File "/home/claude/colosso/tests/run_bots.py", line 18, in <module>
+    r = pg.evaluate("([s,seed,cap])=>window.__BOT.runOne(s,seed,{cap})", [s, a.seed0 + i, a.cap])
+  File "/usr/local/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9413, in evaluate
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.evaluate(expression=expression, arg=mapping.to_impl(arg))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_page.py", line 478, in evaluate
+    return await self._main_frame.evaluate(expression, arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_frame.py", line 346, in evaluate
+    await self._channel.send(
+    ...<6 lines>...
+    )
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: Page.evaluate: Target page, context or browser has been closed

@@ -1,0 +1,49 @@
+{
+ "upg": 15290,
+ "upgLevels": 35,
+ "lists": {
+  "CHARACTERS": {
+   "open": 1250,
+   "openN": 2,
+   "gated": 2900,
+   "gatedN": 2
+  },
+  "ARENAS": {
+   "open": 1400,
+   "openN": 2,
+   "gated": 1500,
+   "gatedN": 1
+  },
+  "TRACKS": {
+   "open": 1700,
+   "openN": 3,
+   "gated": 1200,
+   "gatedN": 1
+  },
+  "ACCESSORIES": {
+   "open": 900,
+   "openN": 3,
+   "gated": 1550,
+   "gatedN": 2
+  },
+  "TRAILS": {
+   "open": 1500,
+   "openN": 3,
+   "gated": 850,
+   "gatedN": 1
+  },
+  "PROJ_SKINS": {
+   "open": 950,
+   "openN": 2,
+   "gated": 750,
+   "gatedN": 1
+  }
+ },
+ "itemsOpen": 7700,
+ "itemsOpenN": 15,
+ "itemsGated": 8750,
+ "itemsGatedN": 8,
+ "total": 31740,
+ "ach": 31,
+ "achReward": 6320
+}

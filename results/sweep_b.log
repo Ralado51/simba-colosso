@@ -1,0 +1,2 @@
+{"AI.meia.lead": 0.45, "AI.secador.lead": 0.4, "AI.roomba.rushMin": 4.6, "AI.roomba.rushMax": 6.8} circular   n=16 win=12% wave=3.31 dur_med=22 dmg=511 coins=626
+{"AI.meia.lead": 0.45, "AI.secador.lead": 0.4, "AI.roomba.rushMin": 4.6, "AI.roomba.rushMax": 6.8} adaptive   n=16 win=6% wave=6.56 dur_med=326 dmg=471 coins=1596

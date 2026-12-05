@@ -1,0 +1,2 @@
+{"AI.meia.lead": 0.95, "AI.secador.lead": 0.9, "AI.poeira.lead": 0.85, "AI.roomba.lead": 1.0} circular   n=20 win=10% wave=4.95 dur_med=263 dmg=988 coins=957
+{"AI.meia.lead": 0.95, "AI.secador.lead": 0.9, "AI.poeira.lead": 0.85, "AI.roomba.lead": 1.0} advanced   n=20 win=75% wave=8.60 dur_med=416 dmg=247 coins=2677

@@ -1,0 +1,37 @@
+PASS migracao: moedas/itens/upgrades preservados 
+PASS migracao: campos novos criados 
+PASS menu inicial visivel 
+PASS loja abre 
+PASS loja aba chars renderiza 
+PASS loja aba arenas renderiza 
+PASS loja aba cosmetics renderiza 
+PASS loja aba tracks renderiza 
+PASS loja aba upgrades renderiza 
+PASS loja aba achievements renderiza 
+PASS loja: itens raros mostram meta/progresso 
+PASS compra de upgrade debita moedas 
+PASS item trancado nao tem botao de compra 
+PASS compra e selecao de personagem 
+PASS salvamento/carregamento apos reload 
+PASS partida inicia (PLAYING) 
+PASS controles desktop (WASD move) 
+PASS dash por teclado (ou cooldown) 
+PASS pausa abre 
+PASS configuracoes persistem 
+PASS retomar apos pausa 
+PASS level-up abre selecao de cartas 
+PASS escolher carta aplica e volta ao jogo 
+PASS carta de evolucao aparece 
+PASS evolucao aplicada e registrada 
+PASS derrota mostra tela final com pagamento e causa 
+PASS reinicio apos derrota 
+PASS vitoria (onda 9) mostra tela final 
+PASS vitoria registra wins e meta Sem Arranhao 
+PASS pagamento da partida creditado 
+PASS modo infinito continua 
+PASS metricas locais gravadas (sem dados pessoais) 
+PASS conquistas listadas (inclui metas novas) 
+PASS controles mobile (joystick move) 
+PASS sem erros JavaScript na sessao 
+
+35/35 testes passaram; erros JS: 0
