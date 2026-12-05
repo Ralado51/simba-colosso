@@ -1,0 +1,879 @@
+{
+ "meta": {
+  "note": "Metricas de BOTS em Chromium headless (sem GPU). NAO sao metricas de jogadores humanos. Taxa de vitoria de bot nao e diversao nem retencao.",
+  "seeds": "5000..5029 por estrategia (30 partidas)",
+  "v21": "simba_colosso_v21.html",
+  "v22": "simba_colosso_v22.html"
+ },
+ "bots_v21": {
+  "still": {
+   "n": 30,
+   "winPct": 0.0,
+   "durMedS": 9,
+   "waveMean": 1,
+   "killsMean": 20,
+   "minHpMean": 0,
+   "dmgTakenMean": 109,
+   "coinsPerRunMean": 30,
+   "bossKillsMean": 0,
+   "errors": 0
+  },
+  "circular": {
+   "n": 30,
+   "winPct": 73.3,
+   "durMedS": 481,
+   "waveMean": 8.2,
+   "killsMean": 2122,
+   "minHpMean": 0.2,
+   "dmgTakenMean": 913,
+   "coinsPerRunMean": 31716,
+   "bossKillsMean": 7.93,
+   "errors": 0
+  },
+  "random": {
+   "n": 30,
+   "winPct": 3.3,
+   "durMedS": 58,
+   "waveMean": 2.83,
+   "killsMean": 457,
+   "minHpMean": 0.01,
+   "dmgTakenMean": 497,
+   "coinsPerRunMean": 5868,
+   "bossKillsMean": 1.87,
+   "errors": 0
+  },
+  "beginner": {
+   "n": 30,
+   "winPct": 13.3,
+   "durMedS": 223,
+   "waveMean": 5.33,
+   "killsMean": 1465,
+   "minHpMean": 0.02,
+   "dmgTakenMean": 669,
+   "coinsPerRunMean": 20668,
+   "bossKillsMean": 4.47,
+   "errors": 0
+  },
+  "adaptive": {
+   "n": 30,
+   "winPct": 6.7,
+   "durMedS": 461,
+   "waveMean": 7.93,
+   "killsMean": 2482,
+   "minHpMean": 0.0,
+   "dmgTakenMean": 462,
+   "coinsPerRunMean": 35759,
+   "bossKillsMean": 7,
+   "errors": 0
+  },
+  "advanced": {
+   "n": 30,
+   "winPct": 93.3,
+   "durMedS": 418,
+   "waveMean": 8.67,
+   "killsMean": 2831,
+   "minHpMean": 0.47,
+   "dmgTakenMean": 205,
+   "coinsPerRunMean": 42079,
+   "bossKillsMean": 8.6,
+   "errors": 0
+  },
+  "offensive": {
+   "n": 30,
+   "winPct": 0.0,
+   "durMedS": 320,
+   "waveMean": 5.97,
+   "killsMean": 1762,
+   "minHpMean": 0,
+   "dmgTakenMean": 638,
+   "coinsPerRunMean": 24803,
+   "bossKillsMean": 4.97,
+   "errors": 0
+  },
+  "defensive": {
+   "n": 30,
+   "winPct": 13.3,
+   "durMedS": 370,
+   "waveMean": 6.7,
+   "killsMean": 1860,
+   "minHpMean": 0.02,
+   "dmgTakenMean": 1041,
+   "coinsPerRunMean": 26688,
+   "bossKillsMean": 5.83,
+   "errors": 0
+  },
+  "buildrandom": {
+   "n": 30,
+   "winPct": 6.7,
+   "durMedS": 454,
+   "waveMean": 6.8,
+   "killsMean": 1992,
+   "minHpMean": 0.02,
+   "dmgTakenMean": 401,
+   "coinsPerRunMean": 28803,
+   "bossKillsMean": 5.87,
+   "errors": 0
+  }
+ },
+ "bots_v22": {
+  "still": {
+   "n": 30,
+   "winPct": 0.0,
+   "durMedS": 10,
+   "waveMean": 1,
+   "killsMean": 21,
+   "minHpMean": 0,
+   "dmgTakenMean": 108,
+   "coinsPerRunMean": 18,
+   "bossKillsMean": 0,
+   "errors": 0
+  },
+  "circular": {
+   "n": 30,
+   "winPct": 26.7,
+   "durMedS": 326,
+   "waveMean": 5.7,
+   "killsMean": 1276,
+   "minHpMean": 0.04,
+   "dmgTakenMean": 1207,
+   "coinsPerRunMean": 1088,
+   "bossKillsMean": 4.97,
+   "errors": 0
+  },
+  "random": {
+   "n": 30,
+   "winPct": 0.0,
+   "durMedS": 58,
+   "waveMean": 2.07,
+   "killsMean": 213,
+   "minHpMean": 0,
+   "dmgTakenMean": 294,
+   "coinsPerRunMean": 184,
+   "bossKillsMean": 1.07,
+   "errors": 0
+  },
+  "beginner": {
+   "n": 30,
+   "winPct": 10.0,
+   "durMedS": 354,
+   "waveMean": 6.2,
+   "killsMean": 1803,
+   "minHpMean": 0.01,
+   "dmgTakenMean": 739,
+   "coinsPerRunMean": 1215,
+   "bossKillsMean": 5.3,
+   "errors": 0
+  },
+  "adaptive": {
+   "n": 30,
+   "winPct": 0.0,
+   "durMedS": 348,
+   "waveMean": 6.4,
+   "killsMean": 1839,
+   "minHpMean": 0,
+   "dmgTakenMean": 508,
+   "coinsPerRunMean": 1232,
+   "bossKillsMean": 5.4,
+   "errors": 0
+  },
+  "advanced": {
+   "n": 30,
+   "winPct": 96.7,
+   "durMedS": 414,
+   "waveMean": 9,
+   "killsMean": 3009,
+   "minHpMean": 0.47,
+   "dmgTakenMean": 223,
+   "coinsPerRunMean": 2397,
+   "bossKillsMean": 8.97,
+   "errors": 0
+  },
+  "offensive": {
+   "n": 30,
+   "winPct": 0.0,
+   "durMedS": 135,
+   "waveMean": 4.07,
+   "killsMean": 1005,
+   "minHpMean": 0,
+   "dmgTakenMean": 420,
+   "coinsPerRunMean": 698,
+   "bossKillsMean": 3.07,
+   "errors": 0
+  },
+  "defensive": {
+   "n": 30,
+   "winPct": 3.3,
+   "durMedS": 431,
+   "waveMean": 7,
+   "killsMean": 1977,
+   "minHpMean": 0.0,
+   "dmgTakenMean": 1109,
+   "coinsPerRunMean": 1344,
+   "bossKillsMean": 6.03,
+   "errors": 0
+  },
+  "buildrandom": {
+   "n": 30,
+   "winPct": 10.0,
+   "durMedS": 311,
+   "waveMean": 6.1,
+   "killsMean": 1642,
+   "minHpMean": 0.02,
+   "dmgTakenMean": 560,
+   "coinsPerRunMean": 1190,
+   "bossKillsMean": 5.2,
+   "errors": 0
+  }
+ },
+ "bosses_v21": {
+  "circular": {
+   "bolota": {
+    "reached": 29,
+    "killTimeMedS": 31.6,
+    "hpOnArrivalMedPct": 74,
+    "bossDmgTakenMean": 54.2
+   },
+   "cleide": {
+    "reached": 29,
+    "killTimeMedS": 22.2,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 13.9
+   },
+   "ciclone": {
+    "reached": 28,
+    "killTimeMedS": 23.4,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 33.5
+   },
+   "chinelada": {
+    "reached": 28,
+    "killTimeMedS": 19.2,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 13.4
+   },
+   "furacao": {
+    "reached": 28,
+    "killTimeMedS": 21.0,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 41.1
+   },
+   "rainha": {
+    "reached": 26,
+    "killTimeMedS": 29.0,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 58.5
+   },
+   "gato": {
+    "reached": 25,
+    "killTimeMedS": 18.5,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 39.8
+   },
+   "tv": {
+    "reached": 23,
+    "killTimeMedS": 18.1,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 44.0
+   },
+   "aranha": {
+    "reached": 22,
+    "killTimeMedS": 24.7,
+    "hpOnArrivalMedPct": 96,
+    "bossDmgTakenMean": 10
+   }
+  },
+  "advanced": {
+   "bolota": {
+    "reached": 29,
+    "killTimeMedS": 16.5,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 15.2
+   },
+   "cleide": {
+    "reached": 29,
+    "killTimeMedS": 15.1,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 17.9
+   },
+   "ciclone": {
+    "reached": 29,
+    "killTimeMedS": 18.1,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 29.4
+   },
+   "chinelada": {
+    "reached": 29,
+    "killTimeMedS": 12.4,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 12.6
+   },
+   "furacao": {
+    "reached": 29,
+    "killTimeMedS": 10.2,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 12.5
+   },
+   "rainha": {
+    "reached": 29,
+    "killTimeMedS": 18.1,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 6.5
+   },
+   "gato": {
+    "reached": 28,
+    "killTimeMedS": 10.5,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 14.8
+   },
+   "tv": {
+    "reached": 28,
+    "killTimeMedS": 14.6,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 10.4
+   },
+   "aranha": {
+    "reached": 28,
+    "killTimeMedS": 20.0,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 43.7
+   }
+  },
+  "beginner": {
+   "bolota": {
+    "reached": 27,
+    "killTimeMedS": 23.4,
+    "hpOnArrivalMedPct": 85,
+    "bossDmgTakenMean": 35.0
+   },
+   "cleide": {
+    "reached": 25,
+    "killTimeMedS": 27.8,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 44.5
+   },
+   "ciclone": {
+    "reached": 19,
+    "killTimeMedS": 18.4,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 78.5
+   },
+   "chinelada": {
+    "reached": 14,
+    "killTimeMedS": 15.5,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 52.1
+   },
+   "furacao": {
+    "reached": 14,
+    "killTimeMedS": 16.1,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 24.5
+   },
+   "rainha": {
+    "reached": 11,
+    "killTimeMedS": 19.1,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 29
+   },
+   "gato": {
+    "reached": 10,
+    "killTimeMedS": 12.5,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 44.3
+   },
+   "tv": {
+    "reached": 10,
+    "killTimeMedS": 12.4,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 45.7
+   },
+   "aranha": {
+    "reached": 4,
+    "killTimeMedS": 20.4,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 58.5
+   }
+  }
+ },
+ "bosses_v22": {
+  "circular": {
+   "bolota": {
+    "reached": 25,
+    "killTimeMedS": 31.6,
+    "hpOnArrivalMedPct": 62,
+    "bossDmgTakenMean": 57.9
+   },
+   "cleide": {
+    "reached": 21,
+    "killTimeMedS": 21.8,
+    "hpOnArrivalMedPct": 86,
+    "bossDmgTakenMean": 26.0
+   },
+   "ciclone": {
+    "reached": 20,
+    "killTimeMedS": 25.2,
+    "hpOnArrivalMedPct": 83,
+    "bossDmgTakenMean": 64.7
+   },
+   "chinelada": {
+    "reached": 19,
+    "killTimeMedS": 20.0,
+    "hpOnArrivalMedPct": 82,
+    "bossDmgTakenMean": 63.5
+   },
+   "furacao": {
+    "reached": 19,
+    "killTimeMedS": 20.4,
+    "hpOnArrivalMedPct": 88,
+    "bossDmgTakenMean": 73.3
+   },
+   "rainha": {
+    "reached": 16,
+    "killTimeMedS": 27.5,
+    "hpOnArrivalMedPct": 98,
+    "bossDmgTakenMean": 74.4
+   },
+   "gato": {
+    "reached": 12,
+    "killTimeMedS": 17.3,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 56.8
+   },
+   "tv": {
+    "reached": 9,
+    "killTimeMedS": 17.6,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 60.2
+   },
+   "aranha": {
+    "reached": 8,
+    "killTimeMedS": 24.5,
+    "hpOnArrivalMedPct": 83,
+    "bossDmgTakenMean": 71.9
+   }
+  },
+  "advanced": {
+   "bolota": {
+    "reached": 30,
+    "killTimeMedS": 16.9,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 13.1
+   },
+   "cleide": {
+    "reached": 30,
+    "killTimeMedS": 15.2,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 21.9
+   },
+   "ciclone": {
+    "reached": 30,
+    "killTimeMedS": 17.3,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 29.4
+   },
+   "chinelada": {
+    "reached": 30,
+    "killTimeMedS": 10.6,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 17.6
+   },
+   "furacao": {
+    "reached": 30,
+    "killTimeMedS": 10.0,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 10.3
+   },
+   "rainha": {
+    "reached": 30,
+    "killTimeMedS": 18.0,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 14.1
+   },
+   "gato": {
+    "reached": 30,
+    "killTimeMedS": 10.8,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 16.1
+   },
+   "tv": {
+    "reached": 30,
+    "killTimeMedS": 11.7,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 12.6
+   },
+   "aranha": {
+    "reached": 29,
+    "killTimeMedS": 18.9,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 41.0
+   }
+  },
+  "beginner": {
+   "bolota": {
+    "reached": 29,
+    "killTimeMedS": 23.5,
+    "hpOnArrivalMedPct": 96,
+    "bossDmgTakenMean": 35.2
+   },
+   "cleide": {
+    "reached": 26,
+    "killTimeMedS": 38.4,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 50.9
+   },
+   "ciclone": {
+    "reached": 21,
+    "killTimeMedS": 18.7,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 70.7
+   },
+   "chinelada": {
+    "reached": 19,
+    "killTimeMedS": 13.4,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 66.5
+   },
+   "furacao": {
+    "reached": 19,
+    "killTimeMedS": 23.2,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 31.3
+   },
+   "rainha": {
+    "reached": 17,
+    "killTimeMedS": 19.5,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 67.6
+   },
+   "gato": {
+    "reached": 13,
+    "killTimeMedS": 10.8,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 32.4
+   },
+   "tv": {
+    "reached": 12,
+    "killTimeMedS": 15.1,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 59.4
+   },
+   "aranha": {
+    "reached": 3,
+    "killTimeMedS": 18.3,
+    "hpOnArrivalMedPct": 100,
+    "bossDmgTakenMean": 125
+   }
+  }
+ },
+ "campaigns_v22": {
+  "beginner": {
+   "winsOf50": 46,
+   "checkpoints": {
+    "1": {
+     "result": "GAMEOVER",
+     "wave": 3,
+     "income": 427,
+     "payout": 153,
+     "spentTotal": 850,
+     "claimedTotal": 440,
+     "upgLevels": 6,
+     "items": 0,
+     "achievements": 5,
+     "wins": 0,
+     "firstUpg": 1,
+     "firstItem": null
+    },
+    "2": {
+     "result": "GAMEOVER",
+     "wave": 3,
+     "income": 461,
+     "payout": 170,
+     "spentTotal": 1500,
+     "claimedTotal": 670,
+     "upgLevels": 8,
+     "items": 1,
+     "achievements": 6,
+     "wins": 0,
+     "firstUpg": 1,
+     "firstItem": 2
+    },
+    "3": {
+     "result": "GAMEOVER",
+     "wave": 4,
+     "income": 684,
+     "payout": 245,
+     "spentTotal": 2560,
+     "claimedTotal": 850,
+     "upgLevels": 11,
+     "items": 2,
+     "achievements": 7,
+     "wins": 0,
+     "firstUpg": 1,
+     "firstItem": 2
+    },
+    "5": {
+     "result": "GAMEOVER",
+     "wave": 7,
+     "income": 1571,
+     "payout": 486,
+     "spentTotal": 7530,
+     "claimedTotal": 1720,
+     "upgLevels": 19,
+     "items": 7,
+     "achievements": 11,
+     "wins": 1,
+     "firstUpg": 1,
+     "firstItem": 2
+    },
+    "10": {
+     "result": "VICTORY",
+     "wave": 9,
+     "income": 2740,
+     "payout": 720,
+     "spentTotal": 20890,
+     "claimedTotal": 2720,
+     "upgLevels": 34,
+     "items": 14,
+     "achievements": 19,
+     "wins": 6,
+     "firstUpg": 1,
+     "firstItem": 2
+    },
+    "20": {
+     "result": "VICTORY",
+     "wave": 9,
+     "income": 2785,
+     "payout": 720,
+     "spentTotal": 27390,
+     "claimedTotal": 4140,
+     "upgLevels": 35,
+     "items": 18,
+     "achievements": 23,
+     "wins": 16,
+     "firstUpg": 1,
+     "firstItem": 2
+    },
+    "50": {
+     "result": "VICTORY",
+     "wave": 9,
+     "income": 2829,
+     "payout": 720,
+     "spentTotal": 27390,
+     "claimedTotal": 4240,
+     "upgLevels": 35,
+     "items": 18,
+     "achievements": 24,
+     "wins": 46,
+     "firstUpg": 1,
+     "firstItem": 2
+    }
+   }
+  },
+  "adaptive": {
+   "winsOf50": 48,
+   "checkpoints": {
+    "1": {
+     "result": "GAMEOVER",
+     "wave": 9,
+     "income": 1807,
+     "payout": 484,
+     "spentTotal": 3150,
+     "claimedTotal": 1380,
+     "upgLevels": 12,
+     "items": 3,
+     "achievements": 11,
+     "wins": 0,
+     "firstUpg": 1,
+     "firstItem": 1
+    },
+    "2": {
+     "result": "GAMEOVER",
+     "wave": 8,
+     "income": 1816,
+     "payout": 508,
+     "spentTotal": 5320,
+     "claimedTotal": 1870,
+     "upgLevels": 16,
+     "items": 5,
+     "achievements": 14,
+     "wins": 0,
+     "firstUpg": 1,
+     "firstItem": 1
+    },
+    "3": {
+     "result": "VICTORY",
+     "wave": 9,
+     "income": 2667,
+     "payout": 596,
+     "spentTotal": 8470,
+     "claimedTotal": 2270,
+     "upgLevels": 21,
+     "items": 7,
+     "achievements": 15,
+     "wins": 1,
+     "firstUpg": 1,
+     "firstItem": 1
+    },
+    "5": {
+     "result": "VICTORY",
+     "wave": 9,
+     "income": 2419,
+     "payout": 637,
+     "spentTotal": 13790,
+     "claimedTotal": 2610,
+     "upgLevels": 27,
+     "items": 11,
+     "achievements": 17,
+     "wins": 3,
+     "firstUpg": 1,
+     "firstItem": 1
+    },
+    "10": {
+     "result": "VICTORY",
+     "wave": 9,
+     "income": 2709,
+     "payout": 720,
+     "spentTotal": 27390,
+     "claimedTotal": 2970,
+     "upgLevels": 35,
+     "items": 18,
+     "achievements": 20,
+     "wins": 8,
+     "firstUpg": 1,
+     "firstItem": 1
+    },
+    "20": {
+     "result": "VICTORY",
+     "wave": 9,
+     "income": 2732,
+     "payout": 720,
+     "spentTotal": 27390,
+     "claimedTotal": 3470,
+     "upgLevels": 35,
+     "items": 18,
+     "achievements": 21,
+     "wins": 18,
+     "firstUpg": 1,
+     "firstItem": 1
+    },
+    "50": {
+     "result": "VICTORY",
+     "wave": 9,
+     "income": 2654,
+     "payout": 720,
+     "spentTotal": 27390,
+     "claimedTotal": 4140,
+     "upgLevels": 35,
+     "items": 18,
+     "achievements": 23,
+     "wins": 48,
+     "firstUpg": 1,
+     "firstItem": 1
+    }
+   }
+  },
+  "advanced": {
+   "winsOf50": 50,
+   "checkpoints": {
+    "1": {
+     "result": "VICTORY",
+     "wave": 9,
+     "income": 2321,
+     "payout": 514,
+     "spentTotal": 4520,
+     "claimedTotal": 2310,
+     "upgLevels": 15,
+     "items": 4,
+     "achievements": 17,
+     "wins": 1,
+     "firstUpg": 1,
+     "firstItem": 1
+    },
+    "2": {
+     "result": "VICTORY",
+     "wave": 9,
+     "income": 2252,
+     "payout": 596,
+     "spentTotal": 7530,
+     "claimedTotal": 2830,
+     "upgLevels": 19,
+     "items": 7,
+     "achievements": 19,
+     "wins": 2,
+     "firstUpg": 1,
+     "firstItem": 1
+    },
+    "3": {
+     "result": "VICTORY",
+     "wave": 9,
+     "income": 2338,
+     "payout": 637,
+     "spentTotal": 9960,
+     "claimedTotal": 3100,
+     "upgLevels": 23,
+     "items": 8,
+     "achievements": 21,
+     "wins": 3,
+     "firstUpg": 1,
+     "firstItem": 1
+    },
+    "5": {
+     "result": "VICTORY",
+     "wave": 9,
+     "income": 2724,
+     "payout": 678,
+     "spentTotal": 16260,
+     "claimedTotal": 4290,
+     "upgLevels": 29,
+     "items": 13,
+     "achievements": 25,
+     "wins": 5,
+     "firstUpg": 1,
+     "firstItem": 1
+    },
+    "10": {
+     "result": "VICTORY",
+     "wave": 9,
+     "income": 2834,
+     "payout": 720,
+     "spentTotal": 28940,
+     "claimedTotal": 4790,
+     "upgLevels": 35,
+     "items": 20,
+     "achievements": 26,
+     "wins": 10,
+     "firstUpg": 1,
+     "firstItem": 1
+    },
+    "20": {
+     "result": "VICTORY",
+     "wave": 9,
+     "income": 2809,
+     "payout": 720,
+     "spentTotal": 28940,
+     "claimedTotal": 4790,
+     "upgLevels": 35,
+     "items": 20,
+     "achievements": 26,
+     "wins": 20,
+     "firstUpg": 1,
+     "firstItem": 1
+    },
+    "50": {
+     "result": "VICTORY",
+     "wave": 9,
+     "income": 2774,
+     "payout": 720,
+     "spentTotal": 28940,
+     "claimedTotal": 4790,
+     "upgLevels": 35,
+     "items": 20,
+     "achievements": 26,
+     "wins": 50,
+     "firstUpg": 1,
+     "firstItem": 1
+    }
+   }
+  }
+ }
+}
