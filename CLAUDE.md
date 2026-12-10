@@ -37,6 +37,7 @@ Jogo survivors-like em **Canvas2D, arquivo HTML único**, com loja, progressão 
 
 ## 6. Identidade do Simba (visual)
 - Chihuahua **branco/creme, pelo longo, orelhas grandes e expressivas, magrinho** (não "gordinho"). Deve parecer o Simba de verdade.
+- **Conceito (decisão do usuário em 10/12/2026): o Simba é frágil e fofo.** A graça do jogo é a fragilidade dele em meio aos desafios; ele não é um herói feroz. O usuário disse que se enganou com a ideia na origem da criação. Vale para arte, expressões, animações e tom. **Ponto em aberto:** o que isso muda na arte já feita (olhar "bravo" da 07A, expressões de fúria), no nome "Colosso" e na mecânica de Fúria. Não decida sozinho: mostre proposta "atual × novo" e espere aprovação.
 - Skins jogáveis: Clássico, Ciborgue, Imperador, Ninja, Cósmico (ver `GAME_MECHANICS.md`).
 - A produção artística nova (modelo 3D, rigging, 15 animações, 1.192 exposições de sprites em 8 direções) vem da **Simba Art Factory** (Blender), feita **separadamente** (pelo Antigravity). Este repositório **consome** os assets; não os recria nem os redesenha.
 - O único ponto de integração do personagem é `Renderer.drawSimba(ctx, x, y, rig, opts)`. Preserve assinatura e `opts`. Detalhes em `INTEGRATION_PLAN.md`.

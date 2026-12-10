@@ -92,3 +92,8 @@ Origens: `[usuário]` (afirmado pelo usuário), `[doc V22]`, `[V22.1]` (relatór
 **G4. Build reproduzível (`build_v22.sh`, `build_v221.sh`) com recusa de sobrescrever a V22.** *Por quê:* a V22 é o artefato entregue. `[V22.1]`
 **G5. Caminhos relativos e parametrizáveis (`SIMBA_ROOT`, `SIMBA_RESULTS`).** *Por quê:* o pacote de testes tinha caminhos absolutos; foi pedido na V22.1 e validado copiando tudo para outra pasta. `[V22.1]`
 **G6. Contrato de `Renderer.drawSimba` preservado e testado** (assinatura, corpo, chaves de `opts` em chamadas reais), para permitir a integração futura dos sprites. `[usuário][V22.1]`
+
+## H. Conceito do personagem (10/12/2026)
+- **Decisão (afirmada pelo usuário):** o Simba deve mostrar fragilidade diante dos desafios; ele é frágil e fofo. O usuário diz que se enganou com a ideia da origem da criação (um Simba feroz).
+- **Evidência:** mensagem do usuário em 10/12/2026, com duas propostas da Art Studio como direção visual: `03_stylized_3d` (3D estilizado) e `06_anime_chibi` (chibi).
+- **Ponto em aberto:** impacto na 07A (olhar sério e sobrancelha franzida), nas expressões de "Fúria de 1,2 kg" e "Ataque Colossal", no nome "Colosso" e na mecânica de Fúria (`furyActive`). Qualquer mudança visual passa por proposta "atual × novo" com aprovação.
