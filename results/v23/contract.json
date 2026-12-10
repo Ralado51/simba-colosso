@@ -1,0 +1,114 @@
+{
+ "ref": "/home/claude/simba-colosso/simba_colosso_v22.html",
+ "cand": "/home/claude/simba-colosso/simba_colosso_v23_campanha.html",
+ "results": [
+  {
+   "test": "1. corpo de Renderer.drawSimba idêntico (ref x candidata)",
+   "pass": true,
+   "info": "diferente"
+  },
+  {
+   "test": "2. corpo de SimbaFX.draw idêntico",
+   "pass": true,
+   "info": "diferente ou ausente"
+  },
+  {
+   "test": "3. assinatura: 5 parâmetros formais (ctx,x,y,rig,opts)",
+   "pass": true,
+   "info": "5"
+  },
+  {
+   "test": "4. nº de pontos de chamada Renderer.drawSimba e SimbaFX.draw inalterado",
+   "pass": true,
+   "info": "{'ref': (10, 2), 'cand': (10, 2)}"
+  },
+  {
+   "test": "5. SimbaRig continua exposto",
+   "pass": true,
+   "info": "function"
+  },
+  {
+   "test": "6. chamadas reais interceptadas (jogo + cena de vitória)",
+   "pass": true,
+   "info": "443"
+  },
+  {
+   "test": "7. toda chamada traz (ctx,x,y,rig,opts) e as 9 chaves obrigatórias de opts",
+   "pass": true,
+   "info": "[]"
+  },
+  {
+   "test": "8. caminhos com e sem SimbaFX aceitam o mesmo contrato",
+   "pass": true,
+   "info": "True"
+  },
+  {
+   "test": "9. sem erros JS",
+   "pass": true,
+   "info": "[]"
+  }
+ ],
+ "drawSimbaSha1": "144c2d7217cc4a376c21b43dc5ca063755041a8c",
+ "callSample": [
+  {
+   "ctx": true,
+   "x": true,
+   "y": true,
+   "rig": true,
+   "keys": [
+    "charDef",
+    "accessoryId",
+    "aimAngle",
+    "vx",
+    "vy",
+    "furyActive",
+    "invulnTimer",
+    "chargePct",
+    "time",
+    "scale"
+   ],
+   "argc": 5
+  },
+  {
+   "ctx": true,
+   "x": true,
+   "y": true,
+   "rig": true,
+   "keys": [
+    "charDef",
+    "accessoryId",
+    "aimAngle",
+    "vx",
+    "vy",
+    "furyActive",
+    "invulnTimer",
+    "chargePct",
+    "dodgeSpark",
+    "time",
+    "scale"
+   ],
+   "argc": 5
+  },
+  {
+   "ctx": true,
+   "x": true,
+   "y": true,
+   "rig": true,
+   "keys": [
+    "charDef",
+    "accessoryId",
+    "aimAngle",
+    "vx",
+    "vy",
+    "furyActive",
+    "invulnTimer",
+    "chargePct",
+    "dodgeSpark",
+    "time",
+    "scale"
+   ],
+   "argc": 5
+  }
+ ],
+ "nCalls": 443
+}

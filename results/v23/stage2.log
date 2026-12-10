@@ -1,0 +1,13 @@
+OK  entrou na fase 2 {'stage': 2, 'wave': 10, 'arena': 'jardim', 'state': 'PLAYING', 'n': 13, 'hud': 'JARDIM 1/5', 'jardimReady': True}
+OK  HUD mostra JARDIM 1/5 JARDIM 1/5
+OK  arena baked 
+OK  inimigos do jardim existem e agem formiga:14,joaninha:36,vespa:161,formiga:23,formiga:114,vespa:161,joaninha:169,joaninha:473,vespa:161,gato:189,formiga:147,formiga:147,formiga:412,formiga:147,vespa:161,joaninha:169,joaninha:169,formiga:147,gato:222,formiga:147,formiga:147,formiga:147,vespa:161,formiga:147
+OK  chefe formigao ativo, estados ['actH', 'chase', 'recover', 'windup', 'windupH'], tiros [] {'s': 'act', 'h': True, 't': 'formigao', 'hp': 2467, 'p': [], 'n': 2}
+OK  chefe zeca ativo, estados ['actH', 'chase', 'recover', 'windup', 'windupH'], tiros ['agua', 'ferrao'] {'s': 'act', 'h': True, 't': 'zeca', 'hp': 2293, 'p': [], 'n': 5}
+OK  chefe cortador ativo, estados ['actH', 'chase', 'recover', 'windup', 'windupH'], tiros ['grama'] {'s': 'act', 'h': True, 't': 'cortador', 'hp': 3189, 'p': [], 'n': 0}
+OK  chefe sapo ativo, estados ['actH', 'chase', 'recover', 'windup', 'windupH'], tiros ['bolha'] {'s': 'act', 'h': True, 't': 'sapo', 'hp': 3494, 'p': [], 'n': 3}
+OK  chefe vespa_rainha ativo, estados ['actH', 'chase', 'recover', 'stunH', 'windup', 'windupH'], tiros ['ferrao'] {'s': 'stun', 'h': True, 't': 'vespa_rainha', 'hp': 6137, 'p': [], 'n': 3}
+OK  derrotar a Rainha Vespa encerra a campanha {'state': 'VICTORY', 'aw': True, 'vb': 150, 'clears': 1, 'title': 'O SIMBA DOMINOU O JARDIM!', 'garden': True}
+OK  sem erros de console/pagina []
+falhas: 0
+ALLDONE

@@ -1,0 +1,11 @@
+PASS 1. corpo de Renderer.drawSimba idêntico (ref x candidata) 
+PASS 2. corpo de SimbaFX.draw idêntico 
+PASS 3. assinatura: 5 parâmetros formais (ctx,x,y,rig,opts) 
+PASS 4. nº de pontos de chamada Renderer.drawSimba e SimbaFX.draw inalterado 
+PASS 5. SimbaRig continua exposto 
+PASS 6. chamadas reais interceptadas (jogo + cena de vitória) 
+PASS 7. toda chamada traz (ctx,x,y,rig,opts) e as 9 chaves obrigatórias de opts 
+PASS 8. caminhos com e sem SimbaFX aceitam o mesmo contrato 
+PASS 9. sem erros JS 
+
+9/9 verificações passaram

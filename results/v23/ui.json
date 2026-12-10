@@ -1,0 +1,27 @@
+[
+ {
+  "name": "vitoria na Aranha mostra o botao da Fase 2",
+  "ok": true,
+  "info": "{'state': 'VICTORY', 'garden': True, 'cont': True, 'sub': 'Você derrotou a Aranha do Canto na Onda 9 e garantiu +500 Petiscos bônus! O Jardim Secreto te espera.'}"
+ },
+ {
+  "name": "clicar leva ao Jardim, jogando",
+  "ok": true,
+  "info": "{'state': 'PLAYING', 'stage': 2, 'wave': 10, 'arena': 'jardim', 'wins': 1}"
+ },
+ {
+  "name": "sem erros de console (flag=True)",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "com USE_CAMPAIGN=false o fluxo e o da V22.1 (sem botao da fase 2)",
+  "ok": true,
+  "info": "{'state': 'VICTORY', 'garden': False, 'cont': True, 'sub': 'Você derrotou a Aranha do Canto na Onda 9 e garantiu +500 Petiscos bônus!'}"
+ },
+ {
+  "name": "sem erros de console (flag=False)",
+  "ok": true,
+  "info": "[]"
+ }
+]

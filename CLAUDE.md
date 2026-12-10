@@ -9,6 +9,7 @@ Jogo survivors-like em **Canvas2D, arquivo HTML único**, com loja, progressão 
 - **A versão oficial é a V22.1** (o usuário escreve "V2.2.1"): `simba_colosso_v221.html`, md5 `288181c5ac3b95e801b2c0780c1a421f`.
 - A V22 (`simba_colosso_v22.html`, md5 `8823dca2603294eed7fe5466caf73250`) é a base de build e a referência de regressão. **Nunca sobrescreva a V22.**
 - A V22.1 difere da V22 em **uma única coisa**: a ordem da telemetria em `finishRun` (o registro agora vem depois do pagamento final). Rodadas idênticas dão resultados idênticos nas duas.
+- **V23 (campanha Sala + Jardim):** `simba_colosso_v23_campanha.html`, gerada por `build_v23.py` a partir da V22.1; ver `docs/CAMPAIGN_V23.md`. Não confundir com o `simba_colosso_v23.html` do usuário (sprites, fora do repositório).
 - Para a próxima versão, crie **um arquivo novo** (`simba_colosso_v23.html` ou o nome que o usuário escolher). Não edite a V22.1 no lugar: ela é um marco entregue.
 
 ## 3. Idioma e estilo

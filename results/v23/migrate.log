@@ -1,0 +1,7 @@
+chave simba_colosso_v1
+coins 777 esperado 777
+upgrades {'hp': 3, 'armor': 2, 'speed': 0, 'greed': 4, 'crit': 0, 'fury': 0, 'revive': 0, 'reroll': 0}
+totalRuns 12 wins 0 bossNoHit {}
+ownedChars ['classico']
+settings {'hurtLabels': True, 'reducedFx': False, 'victoryScene': True}
+MIGRACAO OK erros []

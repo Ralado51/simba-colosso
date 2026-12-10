@@ -1,0 +1,60 @@
+{
+ "checks": [
+  {
+   "name": "entrou na fase 2",
+   "ok": true,
+   "info": "{'stage': 2, 'wave': 10, 'arena': 'jardim', 'state': 'PLAYING', 'n': 13, 'hud': 'JARDIM 1/5', 'jardimReady': True}"
+  },
+  {
+   "name": "HUD mostra JARDIM 1/5",
+   "ok": true,
+   "info": "JARDIM 1/5"
+  },
+  {
+   "name": "arena baked",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "name": "inimigos do jardim existem e agem",
+   "ok": true,
+   "info": "formiga:14,joaninha:36,vespa:161,formiga:23,formiga:114,vespa:161,joaninha:169,joaninha:473,vespa:161,gato:189,formiga:147,formiga:147,formiga:412,formiga:147,vespa:161,joaninha:169,joaninha:169,formiga:147,gato:222,formiga:147,formiga:147,formiga:147,vespa:161,formiga:147"
+  },
+  {
+   "name": "chefe formigao ativo, estados ['actH', 'chase', 'recover', 'windup', 'windupH'], tiros []",
+   "ok": true,
+   "info": "{'s': 'act', 'h': True, 't': 'formigao', 'hp': 2467, 'p': [], 'n': 2}"
+  },
+  {
+   "name": "chefe zeca ativo, estados ['actH', 'chase', 'recover', 'windup', 'windupH'], tiros ['agua', 'ferrao']",
+   "ok": true,
+   "info": "{'s': 'act', 'h': True, 't': 'zeca', 'hp': 2293, 'p': [], 'n': 5}"
+  },
+  {
+   "name": "chefe cortador ativo, estados ['actH', 'chase', 'recover', 'windup', 'windupH'], tiros ['grama']",
+   "ok": true,
+   "info": "{'s': 'act', 'h': True, 't': 'cortador', 'hp': 3189, 'p': [], 'n': 0}"
+  },
+  {
+   "name": "chefe sapo ativo, estados ['actH', 'chase', 'recover', 'windup', 'windupH'], tiros ['bolha']",
+   "ok": true,
+   "info": "{'s': 'act', 'h': True, 't': 'sapo', 'hp': 3494, 'p': [], 'n': 3}"
+  },
+  {
+   "name": "chefe vespa_rainha ativo, estados ['actH', 'chase', 'recover', 'stunH', 'windup', 'windupH'], tiros ['ferrao']",
+   "ok": true,
+   "info": "{'s': 'stun', 'h': True, 't': 'vespa_rainha', 'hp': 6137, 'p': [], 'n': 3}"
+  },
+  {
+   "name": "derrotar a Rainha Vespa encerra a campanha",
+   "ok": true,
+   "info": "{'state': 'VICTORY', 'aw': True, 'vb': 150, 'clears': 1, 'title': 'O SIMBA DOMINOU O JARDIM!', 'garden': True}"
+  },
+  {
+   "name": "sem erros de console/pagina",
+   "ok": true,
+   "info": "[]"
+  }
+ ],
+ "errors": []
+}
