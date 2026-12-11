@@ -73,7 +73,7 @@ METHODS = """      currentArena() {
 
       waveLabel() {
         const r = this.run;
-        if (r.stage === 2 && window.USE_CAMPAIGN !== false) return `JARDIM ${r.wave - 9}/5`;
+        if (r.stage === 2 && window.USE_CAMPAIGN !== false) return `JARDIM ${r.wave - 9}/9`;
         return `ONDA ${r.wave}/9`;
       }
 
@@ -116,7 +116,7 @@ rep("      continueEndless() {\n", METHODS + "      continueEndless() {\n")
 rep("        // Victory after Wave 9 boss (Aranha do Canto)\n",
     "        if (window.USE_CAMPAIGN !== false && this.run.stage === 2 && this.run.wave >= Jardim.STAGE2_LAST && !this.run.campaignAwarded) { this.campaignClear(); return; }\n        // Victory after Wave 9 boss (Aranha do Canto)\n")
 rep(": `ONDA ${this.run.wave}/9`", ": this.waveLabel()", 2)
-rep(": `ONDA ${run.wave}/9`;", ": (run.stage === 2 && window.USE_CAMPAIGN !== false ? `JARDIM ${run.wave - 9}/5` : `ONDA ${run.wave}/9`);")
+rep(": `ONDA ${run.wave}/9`;", ": (run.stage === 2 && window.USE_CAMPAIGN !== false ? `JARDIM ${run.wave - 9}/9` : `ONDA ${run.wave}/9`);")
 rep("const sub = (waveNotes[this.run.wave] || 'Horda mais rápida!') + ' • Chefe Derrotado!';",
     "const sub = (waveNotes[this.run.wave] || (this.run.stage === 2 && window.Jardim && Jardim.note(this.run.wave)) || 'Horda mais rápida!') + ' • Chefe Derrotado!';")
 rep("const sub = (waveNotes[this.run.wave] || 'Horda mais rápida!') + ` • Bônus +${bonus} 🪙`;",
@@ -124,7 +124,7 @@ rep("const sub = (waveNotes[this.run.wave] || 'Horda mais rápida!') + ` • Bô
 
 # ---- 8. Pagamento e telemetria ----
 rep("const base = PO.perWave * Math.min(this.run.wave, 9) + PO.perBoss * this.run.bossKills + Math.min(PO.scoreCap, Math.floor(this.run.score / 1000) * PO.perScoreK);",
-    "const base = (this.run.stage === 2 && window.USE_CAMPAIGN !== false)\n            ? PO.perWave * Math.max(0, Math.min(this.run.wave, 14) - 9) + PO.perBoss * Math.max(0, this.run.bossKills - (this.run.stage1BossKills || 0))\n            : PO.perWave * Math.min(this.run.wave, 9) + PO.perBoss * this.run.bossKills + Math.min(PO.scoreCap, Math.floor(this.run.score / 1000) * PO.perScoreK);")
+    "const base = (this.run.stage === 2 && window.USE_CAMPAIGN !== false)\n            ? PO.perWave * Math.max(0, Math.min(this.run.wave, 18) - 9) + PO.perBoss * Math.max(0, this.run.bossKills - (this.run.stage1BossKills || 0))\n            : PO.perWave * Math.min(this.run.wave, 9) + PO.perBoss * this.run.bossKills + Math.min(PO.scoreCap, Math.floor(this.run.score / 1000) * PO.perScoreK);")
 rep("t: Date.now(), v: 22.1,", "t: Date.now(), v: 23, stage: this.run.stage || 1,")
 
 # ---- 9. Interface: botao da Fase 2 e textos ----

@@ -26,7 +26,7 @@ with sync_playwright() as p:
             chk('clicar leva ao Jardim, jogando', s2['state'] == 'PLAYING' and s2['stage'] == 2 and s2['arena'] == 'jardim', s2)
             pg.evaluate("()=>{const g=%s;g.enemies=[];g.run.wave=11;g.player.invuln=99;g.debugSpawnBossWave(11);g.intro=null;g.introZoom=1;g.boss.x=g.player.x+160;g.boss.y=g.player.y-30;g.boss.state='windup';g.boss.heavy=true;g.boss.windTotal=1.4;g.boss.stateTimer=1.0;g.boss.telegraphAngle=Math.PI;}" % G)
             pg.wait_for_timeout(250); pg.screenshot(path=os.path.join(shots, 'zeca_em_jogo.png'))
-            pg.evaluate("()=>{const g=%s;g.boss=null;g.enemies=[];g.run.wave=14;g.debugSpawnBossWave(14);g.intro=null;g.introZoom=1;g.boss.x=g.player.x+170;g.boss.y=g.player.y-20;g.boss.state='windup';g.boss.heavy=true;g.boss.windTotal=1.4;g.boss.stateTimer=1.0;g.boss.tx=g.player.x;g.boss.ty=g.player.y;}" % G)
+            pg.evaluate("()=>{const g=%s;g.boss=null;g.enemies=[];g.run.wave=18;g.debugSpawnBossWave(18);g.intro=null;g.introZoom=1;g.boss.x=g.player.x+170;g.boss.y=g.player.y-20;g.boss.state='windup';g.boss.heavy=true;g.boss.windTotal=1.4;g.boss.stateTimer=1.0;g.boss.tx=g.player.x;g.boss.ty=g.player.y;}" % G)
             pg.wait_for_timeout(250); pg.screenshot(path=os.path.join(shots, 'rainha_em_jogo.png'))
         else:
             chk('com USE_CAMPAIGN=false o fluxo e o da V22.1 (sem botao da fase 2)', st['state'] == 'VICTORY' and not st['garden'] and st['cont'], st)

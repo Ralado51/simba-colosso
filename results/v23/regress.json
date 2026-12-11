@@ -49,7 +49,7 @@
   {
    "test": "loja aba achievements renderiza",
    "pass": true,
-   "info": "69"
+   "info": "77"
   },
   {
    "test": "loja: itens raros mostram meta/progresso",
@@ -84,7 +84,7 @@
   {
    "test": "controles desktop (WASD move)",
    "pass": true,
-   "info": "1100->1293"
+   "info": "1100->1357"
   },
   {
    "test": "dash por teclado (ou cooldown)",
@@ -164,12 +164,12 @@
   {
    "test": "conquistas listadas (inclui metas novas)",
    "pass": true,
-   "info": "27"
+   "info": "31"
   },
   {
    "test": "controles mobile (joystick move)",
    "pass": true,
-   "info": "1100->1366"
+   "info": "1100->1365"
   },
   {
    "test": "sem erros JavaScript na sessao",

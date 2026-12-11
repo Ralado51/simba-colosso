@@ -14,7 +14,7 @@ with sync_playwright() as p:
     for i in range(n):
         t = time.time()
         pg.evaluate("()=>{window.__stage1T=undefined}")
-        r = pg.evaluate("([s,seed,setup])=>window.__BOT.runOne(s,seed,{cap:1500,setup:eval('('+setup+')')})", [strat, seed0 + i, SETUP])
+        r = pg.evaluate("([s,seed,setup])=>window.__BOT.runOne(s,seed,{cap:2400,setup:eval('('+setup+')')})", [strat, seed0 + i, SETUP])
         extra = pg.evaluate("()=>({s1:window.__stage1T, hp1:window.__stage1Hp})")
         r['stage1T'] = extra['s1']; r['hpAtStage2'] = extra['hp1']
         rows.append(r)

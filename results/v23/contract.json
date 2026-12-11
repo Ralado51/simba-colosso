@@ -30,7 +30,7 @@
   {
    "test": "6. chamadas reais interceptadas (jogo + cena de vitória)",
    "pass": true,
-   "info": "443"
+   "info": "421"
   },
   {
    "test": "7. toda chamada traz (ctx,x,y,rig,opts) e as 9 chaves obrigatórias de opts",
@@ -110,5 +110,5 @@
    "argc": 5
   }
  ],
- "nCalls": 443
+ "nCalls": 421
 }
